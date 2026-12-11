@@ -857,9 +857,11 @@ function App() {
       </main>
 
       <footer>
+
         <div className="linea-dorada" />
         <p>SANTA CLAUS · DESDE EL POLO NORTE</p>
         <span>Paz · Alegría · Navidad</span>
+        <p className="firma-autor">Contruida por Jorge UM</p>
       </footer>
     </div>
   )
