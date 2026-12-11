@@ -110,13 +110,84 @@ const JUEGOS = [
 ]
 
 const BOTONES = [
-  { tipo: 'mateo', etiqueta: 'Un mensaje para Mateo' },
-  { tipo: 'fotos', etiqueta: 'Fotos' },
-  { tipo: 'mensaje', etiqueta: 'Un mensaje de Santa' },
-  { tipo: 'chiste', etiqueta: 'Cuéntame un chiste' },
-  { tipo: 'navidad', etiqueta: '¿Qué quieres para Navidad?' },
-  { tipo: 'juego', etiqueta: 'Juegos' },
+  { tipo: 'mateo', etiqueta: 'Un mensaje para Mateo', forma: 'reno' },
+  { tipo: 'fotos', etiqueta: 'Fotos', forma: 'trineo' },
+  { tipo: 'mensaje', etiqueta: 'Un mensaje de Santa', forma: 'reno' },
+  { tipo: 'chiste', etiqueta: 'Cuéntame un chiste', forma: 'trineo' },
+  { tipo: 'navidad', etiqueta: '¿Qué quieres para Navidad?', forma: 'reno' },
+  { tipo: 'juego', etiqueta: 'Juegos', forma: 'trineo' },
 ]
+
+function FormaBotonNavidad({ forma }) {
+  if (forma === 'trineo') {
+    return (
+      <svg
+        className="silueta-svg"
+        viewBox="0 0 180 120"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        {/* Patines del trineo */}
+        <path
+          d="M22 98H146C155 98 162 91 162 82"
+          stroke="#b3262d"
+          strokeWidth="4.5"
+          strokeLinecap="round"
+        />
+        <path d="M52 80V98M128 80V98" stroke="#bd954b" strokeWidth="4" strokeLinecap="round" />
+        {/* Cuerpo en forma de trineo */}
+        <path
+          d="M26 36H44L56 76H142C151 76 157 68 155 59L151 46H62L52 24H26V36Z"
+          fill="#fff9ee"
+          stroke="#bd954b"
+          strokeWidth="3"
+          strokeLinejoin="round"
+        />
+        {/* Franja festiva roja y dorada */}
+        <path d="M58 64H148" stroke="#b3262d" strokeWidth="3.5" strokeLinecap="round" />
+      </svg>
+    )
+  }
+
+  return (
+    <svg
+      className="silueta-svg"
+      viewBox="0 0 180 120"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      {/* Astas de reno */}
+      <path
+        d="M54 32C44 22 40 12 45 6M47 20L35 16M49 14L56 8"
+        stroke="#8f6828"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M126 32C136 22 140 12 135 6M133 20L145 16M131 14L124 8"
+        stroke="#8f6828"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Orejas */}
+      <ellipse cx="44" cy="44" rx="11" ry="6" transform="rotate(-18 44 44)" fill="#f3e5cc" stroke="#bd954b" strokeWidth="2.5" />
+      <ellipse cx="136" cy="44" rx="11" ry="6" transform="rotate(18 136 44)" fill="#f3e5cc" stroke="#bd954b" strokeWidth="2.5" />
+      {/* Cabeza / escudo de reno */}
+      <path
+        d="M54 44C54 28 70 22 90 22C110 22 126 28 126 44C128 66 118 96 90 104C62 96 52 66 54 44Z"
+        fill="#fff9ee"
+        stroke="#bd954b"
+        strokeWidth="3"
+      />
+      {/* Naricita roja de Rodolfo */}
+      <circle cx="90" cy="33" r="4.5" fill="#b3262d" />
+    </svg>
+  )
+}
 
 function elegir(lista, actual) {
   if (!lista || lista.length === 0) return null
@@ -498,15 +569,16 @@ function App() {
             Saluda a Santa
           </button>
         ) : (
-          <div className="botones">
+          <div className="botones-navidad">
             {BOTONES.map((b) => (
               <button
                 key={b.tipo}
                 type="button"
-                className="boton"
+                className="boton-navidad"
                 onClick={() => decir(b.tipo)}
               >
-                {b.etiqueta}
+                <FormaBotonNavidad forma={b.forma} />
+                <span className="texto-boton">{b.etiqueta}</span>
               </button>
             ))}
           </div>
