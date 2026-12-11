@@ -35,46 +35,90 @@ function DibujoCartaMickey({ tipo }) {
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
-      <circle cx="24" cy="24" r="11" fill="#231f20" />
-      <circle cx="56" cy="24" r="11" fill="#231f20" />
-      <circle cx="40" cy="43" r="16" fill="#231f20" />
-      <ellipse cx="34" cy="46" rx="6.5" ry="7.5" fill="#fce4d6" />
-      <ellipse cx="46" cy="46" rx="6.5" ry="7.5" fill="#fce4d6" />
-      <ellipse cx="40" cy="48" rx="9" ry="6.5" fill="#fce4d6" />
-      <ellipse cx="36" cy="39" rx="2.1" ry="3.4" fill="#ffffff" />
-      <ellipse cx="44" cy="39" rx="2.1" ry="3.4" fill="#ffffff" />
-      <circle cx="36.4" cy="40" r="1.2" fill="#231f20" />
-      <circle cx="43.6" cy="40" r="1.2" fill="#231f20" />
-      <ellipse cx="40" cy="44.5" rx="3.2" ry="2.2" fill="#231f20" />
+      {/* Destellos navideños sutiles al fondo */}
+      <circle cx="12" cy="14" r="1.5" fill="#d8a349" opacity="0.75" />
+      <circle cx="69" cy="15" r="1.5" fill="#c82d35" opacity="0.75" />
+
+      {/* Orejas redondeadas y suaves */}
+      <circle cx="22" cy="23" r="11.5" fill="#262122" />
+      <circle cx="58" cy="23" r="11.5" fill="#262122" />
+      <circle cx="22" cy="23" r="7.5" fill="#3a3133" opacity="0.45" />
+      <circle cx="58" cy="23" r="7.5" fill="#3a3133" opacity="0.45" />
+
+      {/* Cabeza */}
+      <circle cx="40" cy="43" r="15.5" fill="#262122" />
+
+      {/* Carita y hocico tierno */}
+      <ellipse cx="34.5" cy="45.5" rx="6.2" ry="7.2" fill="#ffe9dc" />
+      <ellipse cx="45.5" cy="45.5" rx="6.2" ry="7.2" fill="#ffe9dc" />
+      <ellipse cx="40" cy="47.5" rx="8.8" ry="6.4" fill="#ffe9dc" />
+
+      {/* Mejillas navideñas rosadas */}
+      <ellipse cx="29.5" cy="44" rx="2.8" ry="1.8" fill="#f29aa0" opacity="0.7" />
+      <ellipse cx="50.5" cy="44" rx="2.8" ry="1.8" fill="#f29aa0" opacity="0.7" />
+
+      {/* Ojos expresivos con brillo */}
+      <ellipse cx="36.2" cy="38.5" rx="2.2" ry="3.7" fill="#ffffff" />
+      <ellipse cx="43.8" cy="38.5" rx="2.2" ry="3.7" fill="#ffffff" />
+      <circle cx="36.5" cy="39.4" r="1.35" fill="#262122" />
+      <circle cx="43.5" cy="39.4" r="1.35" fill="#262122" />
+      <circle cx="35.8" cy="37.5" r="0.75" fill="#ffffff" />
+      <circle cx="42.8" cy="37.5" r="0.75" fill="#ffffff" />
+
+      {/* Naricita y sonrisa dulce */}
+      <ellipse cx="40" cy="43.8" rx="3" ry="2" fill="#262122" />
       <path
-        d="M34 50.5C37 54 43 54 46 50.5"
-        stroke="#231f20"
-        strokeWidth="1.8"
+        d="M33.5 49.5C36.5 53.5 43.5 53.5 46.5 49.5"
+        stroke="#262122"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+      />
+      <path
+        d="M33.5 49.5L31.8 48.2M46.5 49.5L48.2 48.2"
+        stroke="#262122"
+        strokeWidth="1.6"
         strokeLinecap="round"
       />
 
-      <path d="M27 31C29 18 44 15 54 23L49 32H27Z" fill="#c82d35" />
+      {/* Bufanda navideña al cuello */}
+      <path
+        d="M27 56.5C34 60.5 46 60.5 53 56.5L51.5 62.5C45 65.5 35 65.5 28.5 62.5L27 56.5Z"
+        fill="#c82d35"
+        stroke="#8f1d23"
+        strokeWidth="1.2"
+      />
+      <path d="M34 58.2V63.8M46 58.2V63.8" stroke="#f5d482" strokeWidth="1.4" />
+
+      {/* Gorro de Santa bien centrado */}
+      <path
+        d="M26 30C27.5 16.5 44.5 14 55.5 22.5L49.5 31H26Z"
+        fill="#c82d35"
+        stroke="#8f1d23"
+        strokeWidth="1.1"
+      />
+      <path d="M36 18.5L41 30.5" stroke="#e0464e" strokeWidth="2.2" strokeLinecap="round" opacity="0.6" />
       <rect
-        x="25"
-        y="29"
-        width="26"
-        height="5.5"
-        rx="2.7"
+        x="24.5"
+        y="28.5"
+        width="27.5"
+        height="5.6"
+        rx="2.8"
         fill="#fffdf9"
-        stroke="#bd954b"
+        stroke="#c9a255"
         strokeWidth="1.2"
       />
       <circle
-        cx="55"
-        cy="23"
-        r="4.2"
+        cx="56.5"
+        cy="22.5"
+        r="4.5"
         fill="#fffdf9"
-        stroke="#bd954b"
+        stroke="#c9a255"
         strokeWidth="1.2"
       />
 
+      {/* Motivo navideño en la esquina inferior derecha */}
       {tipo === 'mickey-regalo' && (
-        <g transform="translate(52, 52)">
+        <g transform="translate(53, 52)">
           <rect
             x="0"
             y="0"
