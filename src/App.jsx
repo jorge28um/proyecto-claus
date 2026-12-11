@@ -496,7 +496,7 @@ function App() {
       setMostrarFotos(false)
       setMostrarTravesurasMickey(true)
       hablarTexto(
-        '¡Ho, ho, ho! Bienvenido a Travesuras de Mickey. Aquí puedes subir tus fotos navideñas.'
+        '¡Ho, ho, ho! Bienvenido a Travesuras de Mickey. Aquí puedes subir tus fotos traviesas.'
       )
       return
     }
@@ -613,12 +613,11 @@ function App() {
           <section className="zona-fotos" aria-label="Travesuras de Mickey">
             <div className="titulo-seccion-extra">
               <h3>Travesuras de Mickey</h3>
-              <p>Sube tus fotos navideñas para verlas aquí.</p>
             </div>
 
             <div className="barra-subir-foto">
-              <label className="boton subir-label">
-                Subir foto navideña
+              <label className="boton-pildora subir-label">
+                subir foto traviesa
                 <input
                   type="file"
                   accept="image/*"
@@ -629,7 +628,7 @@ function App() {
               </label>
             </div>
 
-            {fotosSubidas.length > 0 ? (
+            {fotosSubidas.length > 0 && (
               <div className="galeria-fotos">
                 {fotosSubidas.map((foto) => (
                   <figure key={foto.id} className="tarjeta-foto">
@@ -641,10 +640,6 @@ function App() {
                   </figure>
                 ))}
               </div>
-            ) : (
-              <p className="resultado-juego">
-                Aún no has subido fotos en Travesuras de Mickey. ¡Toca el botón de arriba para agregar una!
-              </p>
             )}
           </section>
         )}
