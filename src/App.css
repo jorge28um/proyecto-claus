@@ -1,0 +1,513 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
+
+:root {
+  --crema: #f5efe6;
+  --papel: #fffdf9;
+  --rojo: #b3262d;
+  --rojo-oscuro: #8f1d23;
+  --verde: #2f5d46;
+  --dorado: #bd954b;
+  --dorado-claro: #ddc28a;
+  --texto: #33302b;
+  --secundario: #6e685f;
+  --linea: #e5d8c8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--texto);
+  background: var(--crema);
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.pagina {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 24px 30px;
+  background: radial-gradient(ellipse at 50% 0%, #151b29 0%, #090c12 70%, #05070a 100%);
+}
+
+/* FONDO POLO NORTE Y NIEVE */
+.escena-fondo {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.nieve {
+  position: absolute;
+  inset: 0;
+}
+
+.copo {
+  position: absolute;
+  top: -16px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+  animation-name: caerNieve;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* ESTRELLAS */
+.estrellas {
+  position: absolute;
+  inset: 0;
+}
+
+.estrella {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
+  animation: parpadearEstrella 3.2s ease-in-out infinite;
+}
+
+@keyframes parpadearEstrella {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes caerNieve {
+  0% {
+    transform: translate3d(0, -10px, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate3d(18px, 50vh, 0);
+  }
+  90% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(-14px, 105vh, 0);
+    opacity: 0;
+  }
+}
+
+.paisaje-polo {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: min(46vh, 390px);
+}
+
+.cabana-polo {
+  animation: balanceoCabana 4.5s ease-in-out infinite;
+}
+
+@keyframes balanceoCabana {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.humo {
+  opacity: 0;
+  animation: subirHumo 4s ease-out infinite;
+}
+
+.humo-2 {
+  animation-delay: 1.3s;
+}
+
+.humo-3 {
+  animation-delay: 2.6s;
+}
+
+@keyframes subirHumo {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(16px, -34px) scale(1.35);
+    opacity: 0;
+  }
+}
+
+/* ENCABEZADO */
+.encabezado {
+  width: 100%;
+  max-width: 700px;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.linea-dorada {
+  width: 80px;
+  height: 2px;
+  background: var(--dorado);
+  margin: 12px auto 20px;
+}
+
+.encabezado h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.9rem, 4.5vw, 2.75rem);
+  font-weight: 500;
+  color: var(--rojo);
+  margin: 0;
+}
+
+.descripcion {
+  max-width: 480px;
+  color: #d6dde8;
+  font-size: 1rem;
+  line-height: 1.65;
+  margin: 10px 0 0;
+}
+
+.mensaje {
+  color: #9be0b8;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.12rem;
+  margin: 14px 0 0;
+}
+
+/* SANTA */
+.santa {
+  width: min(100%, 200px);
+  height: auto;
+  overflow: visible;
+  animation: flotar 5s ease-in-out infinite;
+}
+
+.santa .boca {
+  transform-box: fill-box;
+  transform-origin: center top;
+  transform: scaleY(0.2);
+  transition: transform 0.12s;
+}
+
+.santa.hablando .boca {
+  animation: hablar 0.28s ease-in-out infinite alternate;
+}
+
+.santa .ojo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: parpadeo 4.5s infinite;
+}
+
+@keyframes hablar {
+  from { transform: scaleY(0.25); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes parpadeo {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* CONVERSACIÓN */
+.conversacion {
+  width: 100%;
+  max-width: 600px;
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 253, 249, 0.92);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--linea);
+  border-radius: 20px;
+  padding: 32px clamp(22px, 5vw, 44px);
+  margin: 28px auto;
+  box-shadow: 0 15px 45px rgba(55, 75, 100, 0.1);
+}
+
+.titulo-conversacion {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.titulo-conversacion > span {
+  color: var(--rojo);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.titulo-conversacion h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  font-size: 1.9rem;
+  margin: 8px 0;
+}
+
+.titulo-conversacion p {
+  color: var(--secundario);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.burbuja {
+  position: relative;
+  background: #fff4f1;
+  border: 1px solid #f0cfc8;
+  border-radius: 18px;
+  padding: 22px 20px 18px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.burbuja::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  background: #fff4f1;
+  border-left: 1px solid #f0cfc8;
+  border-top: 1px solid #f0cfc8;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.burbuja p {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.18rem;
+  line-height: 1.6;
+}
+
+.burbuja .burbuja-vacia {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  color: var(--secundario);
+}
+
+/* BOTONES */
+.boton-principal {
+  display: block;
+  width: 100%;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--rojo);
+  border: none;
+  border-radius: 40px;
+  padding: 15px 24px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.boton-principal:hover {
+  background: var(--rojo-oscuro);
+}
+
+.botones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 12px;
+}
+
+.boton {
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--rojo-oscuro);
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--dorado-claro);
+  border-radius: 30px;
+  padding: 13px 16px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.boton:hover {
+  background: var(--rojo);
+  color: #fff;
+  border-color: var(--rojo);
+}
+
+.copiar {
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #92703a;
+  background: transparent;
+  border: 1px solid var(--dorado-claro);
+  border-radius: 30px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.copiar:hover {
+  background: var(--dorado);
+  color: #fff;
+  border-color: var(--dorado);
+}
+
+/* ZONA DE JUEGOS */
+.zona-juego {
+  margin-bottom: 18px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(255, 244, 241, 0.65);
+  border: 1px dashed var(--dorado-claro);
+}
+
+.resultado-juego {
+  margin: 12px 0 0;
+  text-align: center;
+  font-weight: 600;
+  color: var(--verde);
+  font-size: 0.95rem;
+}
+
+/* PIE DE PÁGINA */
+footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-top: auto;
+  padding-top: 15px;
+}
+
+footer .linea-dorada {
+  width: 55px;
+  margin: 0 auto 14px;
+}
+
+footer p {
+  color: #9be0b8;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+footer span {
+  color: #c7d0dd;
+  font-size: 0.75rem;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--dorado);
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .pagina {
+    padding: 24px 16px 24px;
+  }
+
+  .conversacion {
+    margin: 22px auto;
+    padding: 26px 18px;
+  }
+
+  .burbuja p {
+    font-size: 1.06rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .santa,
+  .santa .ojo,
+  .copo,
+  .cabana-polo,
+  .humo,
+  .estrella {
+    animation: none;
+  }
+}
+.tetris-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.tetris-cabecera {
+  width: 100%;
+  max-width: 240px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--rojo-oscuro);
+}
+
+.tetris-tablero {
+  display: grid;
+  width: min(100%, 240px);
+  aspect-ratio: 8 / 12;
+  background: rgba(255, 253, 249, 0.9);
+  border: 2px solid var(--dorado);
+  border-radius: 10px;
+  padding: 4px;
+  gap: 2px;
+}
+
+.tetris-celda {
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 3px;
+}
+
+.tetris-controles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.tetris-fin {
+  text-align: center;
+}
+
+.tetris-fin p {
+  margin: 0 0 10px;
+  font-weight: 600;
+  color: var(--verde);
+}
