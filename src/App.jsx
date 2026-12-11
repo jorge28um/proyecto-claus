@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Santa from './Santa'
 import FondoPoloNorte from './FondoPoloNorte'
 import TetrisNavideno from './TetrisNavideno'
@@ -109,10 +109,10 @@ const JUEGOS = [
     texto: '¡Ho, ho, ho! Juguemos Piedra, Papel o Tijera contra Santa. ¡Elige tu jugada aquí abajo!',
   },
   {
-  id: 'memoria-mickey',
-  tipo: 'memoria',
-  texto: '¡Ho, ho, ho! ¡Juguemos Memoria navideña con estilo de Mickey! Encuentra todas las parejas festivas.',
-},
+    id: 'memoria-mickey',
+    tipo: 'memoria',
+    texto: '¡Ho, ho, ho! ¡Juguemos Memoria navideña con estilo de Mickey! Encuentra todas las parejas festivas.',
+  },
 ]
 
 const BOTONES = [
@@ -401,9 +401,13 @@ function App() {
   const [hablando, setHablando] = useState(false)
   const [saludado, setSaludado] = useState(false)
   const [mostrarFotos, setMostrarFotos] = useState(false)
+  const [fotosSubidas, setFotosSubidas] = useState([])
   const [juegoActivo, setJuegoActivo] = useState(null)
   const [numeroSecreto, setNumeroSecreto] = useState(3)
   const [resultadoJuego, setResultadoJuego] = useState('')
+
+  const fotosSubidasRef = useRef([])
+  fotosSubidasRef.current = fotosSubidas
 
   useEffect(() => {
     window.speechSynthesis?.getVoices()
@@ -434,6 +438,11 @@ function App() {
     return () => {
       limpiarEventos()
       window.speechSynthesis?.cancel()
+      fotosSubidasRef.current.forEach((foto) => {
+        if (foto.src?.startsWith('blob:')) {
+          URL.revokeObjectURL(foto.src)
+        }
+      })
     }
   }, [])
 
@@ -449,6 +458,22 @@ function App() {
       setHablando(true)
       setTimeout(() => setHablando(false), 3000)
     }
+  }
+
+  function manejarSubirFotos(e) {
+    const archivos = Array.from(e.target.files || [])
+    if (archivos.length === 0) return
+
+    const nuevas = archivos.map((archivo, idx) => ({
+      id: `subida-${Date.now()}-${idx}`,
+      src: URL.createObjectURL(archivo),
+      titulo: archivo.name.replace(/\.[^/.]+$/, '') || `Foto ${idx + 1}`,
+      pie: '¡Ho, ho, ho! Qué bonita foto agregaste a la Navidad.',
+    }))
+
+    setFotosSubidas((prev) => [...nuevas, ...prev])
+    hablarTexto('¡Ho, ho, ho! Qué linda foto nueva apareció en nuestra galería navideña.')
+    e.target.value = ''
   }
 
   function decir(tipo) {
@@ -555,8 +580,21 @@ function App() {
 
         {mostrarFotos && (
           <section className="zona-fotos" aria-label="Fotos de Mateo y su hermanita">
+            <div className="barra-subir-foto">
+              <label className="boton subir-label">
+                Subir foto navideña
+                <input
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  onChange={manejarSubirFotos}
+                  hidden
+                />
+              </label>
+            </div>
+
             <div className="galeria-fotos">
-              {FOTOS_NAVIDAD.map((foto) => (
+              {[...fotosSubidas, ...FOTOS_NAVIDAD].map((foto) => (
                 <figure key={foto.id} className="tarjeta-foto">
                   <img src={foto.src} alt={foto.titulo} loading="lazy" />
                   <figcaption>
@@ -596,15 +634,16 @@ function App() {
             {resultadoJuego && <p className="resultado-juego">{resultadoJuego}</p>}
           </div>
         )}
+
         {juegoActivo === 'memoria' && (
-  <div className="zona-juego">
-    <MemoriaMickeyNavidad
-      onCompletar={(intentos) =>
-        hablarTexto(`¡Ho, ho, ho! ¡Excelente memoria! Encontraste todas las parejas en ${intentos} intentos.`)
-      }
-    />
-  </div>
-)}
+          <div className="zona-juego">
+            <MemoriaMickeyNavidad
+              onCompletar={(intentos) =>
+                hablarTexto(`¡Ho, ho, ho! ¡Excelente memoria! Encontraste todas las parejas en ${intentos} intentos.`)
+              }
+            />
+          </div>
+        )}
 
         {juegoActivo === 'ppt' && (
           <div className="zona-juego">
