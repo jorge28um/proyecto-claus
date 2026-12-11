@@ -118,7 +118,7 @@ const BOTONES = [
   { tipo: 'juego', etiqueta: 'Juegos', forma: 'trineo' },
 ]
 
-ffunction FormaBotonNavidad({ forma }) {
+function FormaBotonNavidad({ forma }) {
   if (forma === 'trineo') {
     return (
       <svg
