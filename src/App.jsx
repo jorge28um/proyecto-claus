@@ -123,29 +123,40 @@ function FormaBotonNavidad({ forma }) {
     return (
       <svg
         className="silueta-svg"
-        viewBox="0 0 180 120"
+        viewBox="0 0 180 124"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
       >
-        {/* Patines del trineo */}
+        {/* Patines curvados del trineo */}
         <path
-          d="M22 98H146C155 98 162 91 162 82"
+          d="M18 103H144C154 103 162 95 162 85"
           stroke="#b3262d"
           strokeWidth="4.5"
           strokeLinecap="round"
         />
-        <path d="M52 80V98M128 80V98" stroke="#bd954b" strokeWidth="4" strokeLinecap="round" />
-        {/* Cuerpo en forma de trineo */}
         <path
-          d="M26 36H44L56 76H142C151 76 157 68 155 59L151 46H62L52 24H26V36Z"
-          fill="#fff9ee"
+          d="M48 82V103M128 82V103"
+          stroke="#9e7632"
+          strokeWidth="4"
+          strokeLinecap="round"
+        />
+        {/* Cuerpo principal del trineo */}
+        <path
+          d="M20 26H42L55 82H142C152 82 159 73 157 63L153 47H62L48 16H20V26Z"
+          fill="#fffaf0"
           stroke="#bd954b"
           strokeWidth="3"
           strokeLinejoin="round"
         />
-        {/* Franja festiva roja y dorada */}
-        <path d="M58 64H148" stroke="#b3262d" strokeWidth="3.5" strokeLinecap="round" />
+        {/* Banda decorativa roja y dorada */}
+        <path
+          d="M57 69H151"
+          stroke="#b3262d"
+          strokeWidth="3.5"
+          strokeLinecap="round"
+        />
+        <circle cx="32" cy="21" r="3" fill="#bd954b" />
       </svg>
     )
   }
@@ -153,38 +164,59 @@ function FormaBotonNavidad({ forma }) {
   return (
     <svg
       className="silueta-svg"
-      viewBox="0 0 180 120"
+      viewBox="0 0 180 124"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
-      {/* Astas de reno */}
+      {/* Astas ramificadas */}
       <path
-        d="M54 32C44 22 40 12 45 6M47 20L35 16M49 14L56 8"
-        stroke="#8f6828"
+        d="M54 31C43 21 40 11 46 5M47 20L34 16M49 13L57 8"
+        stroke="#855e20"
         strokeWidth="3.5"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
-        d="M126 32C136 22 140 12 135 6M133 20L145 16M131 14L124 8"
-        stroke="#8f6828"
+        d="M126 31C137 21 140 11 134 5M133 20L146 16M131 13L123 8"
+        stroke="#855e20"
         strokeWidth="3.5"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      {/* Orejas */}
-      <ellipse cx="44" cy="44" rx="11" ry="6" transform="rotate(-18 44 44)" fill="#f3e5cc" stroke="#bd954b" strokeWidth="2.5" />
-      <ellipse cx="136" cy="44" rx="11" ry="6" transform="rotate(18 136 44)" fill="#f3e5cc" stroke="#bd954b" strokeWidth="2.5" />
-      {/* Cabeza / escudo de reno */}
+      {/* Orejas de reno */}
+      <ellipse
+        cx="42"
+        cy="42"
+        rx="11"
+        ry="5.5"
+        transform="rotate(-18 42 42)"
+        fill="#f2e2c4"
+        stroke="#bd954b"
+        strokeWidth="2.5"
+      />
+      <ellipse
+        cx="138"
+        cy="42"
+        rx="11"
+        ry="5.5"
+        transform="rotate(18 138 42)"
+        fill="#f2e2c4"
+        stroke="#bd954b"
+        strokeWidth="2.5"
+      />
+      {/* Cabeza de reno */}
       <path
-        d="M54 44C54 28 70 22 90 22C110 22 126 28 126 44C128 66 118 96 90 104C62 96 52 66 54 44Z"
-        fill="#fff9ee"
+        d="M52 44C52 27 69 21 90 21C111 21 128 27 128 44C130 69 119 102 90 110C61 102 50 69 52 44Z"
+        fill="#fffaf0"
         stroke="#bd954b"
         strokeWidth="3"
       />
-      {/* Naricita roja de Rodolfo */}
-      <circle cx="90" cy="33" r="4.5" fill="#b3262d" />
+      {/* Ojos y nariz roja */}
+      <circle cx="74" cy="40" r="2.8" fill="#4a3728" />
+      <circle cx="106" cy="40" r="2.8" fill="#4a3728" />
+      <circle cx="90" cy="48" r="5" fill="#c82d35" />
+      <circle cx="88.5" cy="46.5" r="1.5" fill="#ffb3b7" />
     </svg>
   )
 }
@@ -574,7 +606,7 @@ function App() {
               <button
                 key={b.tipo}
                 type="button"
-                className="boton-navidad"
+                className={`boton-navidad es-${b.forma}`}
                 onClick={() => decir(b.tipo)}
               >
                 <FormaBotonNavidad forma={b.forma} />
