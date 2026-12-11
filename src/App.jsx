@@ -88,22 +88,53 @@ function leerEnVoz(texto, alIniciar, alTerminar) {
   const miTurno = ++turno
   window.speechSynthesis.cancel()
 
-  const voz = new SpeechSynthesisUtterance(texto)
-  const espanol = window.speechSynthesis
-    .getVoices()
-    .filter((v) => v.lang.toLowerCase().startsWith('es'))
+  const pistasVozMasculina = [
+    /male/i,
+    /hombre/i,
+    /raul|raúl|pablo|jorge|carlos|diego|alonso|mateo|sebastian|sebastián|enrique|antonio/i,
+  ]
 
-  voz.voice =
-    espanol.find((v) => /es[-_](mx|419|us)/i.test(v.lang)) || espanol[0] || null
-  voz.lang = voz.voice ? voz.voice.lang : 'es-ES'
-  voz.pitch = 0.6
-  voz.rate = 0.92
+  const hablarAhora = () => {
+    if (miTurno !== turno) return
+    const voz = new SpeechSynthesisUtterance(texto)
+    const voces = window.speechSynthesis.getVoices() || []
+    const espanol = voces.filter((v) => v.lang.toLowerCase().startsWith('es'))
 
-  voz.onstart = () => miTurno === turno && alIniciar()
-  voz.onend = () => miTurno === turno && alTerminar()
-  voz.onerror = () => miTurno === turno && alTerminar()
+    const vozMasculinaEs = espanol.find((v) =>
+      pistasVozMasculina.some((patron) => patron.test(v.name))
+    )
 
-  window.speechSynthesis.speak(voz)
+    voz.voice =
+      vozMasculinaEs ||
+      espanol.find((v) => /es[-_](mx|419|cr|us)/i.test(v.lang)) ||
+      espanol[0] ||
+      null
+    voz.lang = voz.voice ? voz.voice.lang : 'es-MX'
+    voz.pitch = 0.72
+    voz.rate = 0.9
+
+    voz.onstart = () => miTurno === turno && alIniciar()
+    voz.onend = () => miTurno === turno && alTerminar()
+    voz.onerror = () => miTurno === turno && alTerminar()
+
+    window.speechSynthesis.speak(voz)
+  }
+
+  const vocesActuales = window.speechSynthesis.getVoices()
+  if (vocesActuales && vocesActuales.length > 0) {
+    hablarAhora()
+  } else {
+    let yaHablo = false
+    const dispararUnaVez = () => {
+      if (yaHablo) return
+      yaHablo = true
+      window.speechSynthesis.onvoiceschanged = null
+      hablarAhora()
+    }
+    window.speechSynthesis.onvoiceschanged = dispararUnaVez
+    setTimeout(dispararUnaVez, 250)
+  }
+
   return true
 }
 
@@ -166,157 +197,4 @@ function App() {
       if (elegido.tipo === 'adivina') {
         setNumeroSecreto(Math.floor(Math.random() * 5) + 1)
       }
-      hablarTexto(elegido.texto)
-      return
-    }
-
-    setJuegoActivo(null)
-    setResultadoJuego('')
-    const opcion = elegir(FRASES[tipo], frase)
-    if (!opcion) return
-    hablarTexto(opcion)
-  }
-
-  function saludar() {
-    setSaludado(true)
-    decir('saludo')
-  }
-
-  function jugarAdivina(num) {
-    const respuesta =
-      num === numeroSecreto
-        ? `¡Ho, ho, ho! ¡Adivinaste! Era el ${numeroSecreto}. ¡Qué gran campeón!`
-        : `¡Casi! Yo estaba pensando en el ${numeroSecreto}. ¡Inténtalo otra vez!`
-    setResultadoJuego(respuesta)
-    hablarTexto(respuesta)
-  }
-
-  function jugarPPT(eleccionJugador) {
-    const opciones = ['Piedra', 'Papel', 'Tijera']
-    const santa = opciones[Math.floor(Math.random() * opciones.length)]
-    let desenlace = ''
-
-    if (eleccionJugador === santa) {
-      desenlace = `¡Empate! Ambos sacamos ${eleccionJugador}. ¡Ho, ho, ho!`
-    } else if (
-      (eleccionJugador === 'Piedra' && santa === 'Tijera') ||
-      (eleccionJugador === 'Papel' && santa === 'Piedra') ||
-      (eleccionJugador === 'Tijera' && santa === 'Papel')
-    ) {
-      desenlace = `¡Ganaste tú! Tú elegiste ${eleccionJugador} y Santa eligió ${santa}. ¡Bien jugado!`
-    } else {
-      desenlace = `¡Ganó Santa! Yo elegí ${santa} y tú ${eleccionJugador}. ¡Ho, ho, ho, qué divertida partida!`
-    }
-
-    setResultadoJuego(desenlace)
-    hablarTexto(desenlace)
-  }
-
-  return (
-    <div className="pagina">
-      <FondoPoloNorte />
-
-      <header className="encabezado">
-        <Santa hablando={hablando} />
-        <div className="linea-dorada" />
-        <h1>{INFO_SANTA.nombre}</h1>
-        <p className="descripcion">{INFO_SANTA.descripcion}</p>
-        <p className="mensaje">{INFO_SANTA.lema}</p>
-      </header>
-
-      <main className="conversacion">
-        <div className="titulo-conversacion">
-          <span>DESDE EL POLO NORTE</span>
-          <h2>Habla con Santa</h2>
-          <p>Toca un botón y Santa te dirá algo especial.</p>
-        </div>
-
-        <div className="burbuja" aria-live="polite">
-          {frase ? (
-            <>
-              <p>{frase}</p>
-              <Copiar texto={frase} />
-            </>
-          ) : (
-            <p className="burbuja-vacia">
-              Presiona el botón para que Santa te salude.
-            </p>
-          )}
-        </div>
-
-        {juegoActivo === 'tetris' && (
-          <div className="zona-juego">
-            <TetrisNavideno
-              onTerminar={(pts) =>
-                hablarTexto(`¡Ho, ho, ho! Muy bien jugado, conseguiste ${pts} puntos en el Tetris de Santa.`)
-              }
-            />
-          </div>
-        )}
-
-        {juegoActivo === 'adivina' && (
-          <div className="zona-juego">
-            <div className="botones">
-              {[1, 2, 3, 4, 5].map((n) => (
-                <button
-                  key={n}
-                  type="button"
-                  className="boton"
-                  onClick={() => jugarAdivina(n)}
-                >
-                  {n}
-                </button>
-              ))}
-            </div>
-            {resultadoJuego && <p className="resultado-juego">{resultadoJuego}</p>}
-          </div>
-        )}
-
-        {juegoActivo === 'ppt' && (
-          <div className="zona-juego">
-            <div className="botones">
-              {['Piedra', 'Papel', 'Tijera'].map((jugada) => (
-                <button
-                  key={jugada}
-                  type="button"
-                  className="boton"
-                  onClick={() => jugarPPT(jugada)}
-                >
-                  {jugada}
-                </button>
-              ))}
-            </div>
-            {resultadoJuego && <p className="resultado-juego">{resultadoJuego}</p>}
-          </div>
-        )}
-
-        {!saludado ? (
-          <button type="button" className="boton-principal" onClick={saludar}>
-            Saluda a Santa
-          </button>
-        ) : (
-          <div className="botones">
-            {BOTONES.map((b) => (
-              <button
-                key={b.tipo}
-                type="button"
-                className="boton"
-                onClick={() => decir(b.tipo)}
-              >
-                {b.etiqueta}
-              </button>
-            ))}
-          </div>
-        )}
-      </main>
-
-      <footer>
-        <div className="linea-dorada" />
-        <p>SANTA CLAUS · DESDE EL POLO NORTE</p>
-        <span>Paz · Alegría · Navidad</span>
-      </footer>
-    </div>
-  )
-}
-
-export default App
+      hablarTexto(elegido
