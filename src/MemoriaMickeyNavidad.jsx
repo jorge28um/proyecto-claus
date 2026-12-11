@@ -30,143 +30,164 @@ function DibujoCartaMickey({ tipo }) {
   return (
     <svg
       className="memoria-svg"
-      viewBox="0 0 90 90"
+      viewBox="0 0 96 96"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
-      {/* Orejas redondeadas con brillo */}
-      <circle cx="20" cy="28" r="13.5" fill="#18181b" stroke="#27272a" strokeWidth="1.2" />
-      <circle cx="70" cy="28" r="13.5" fill="#18181b" stroke="#27272a" strokeWidth="1.2" />
-      <path d="M14 23C16 19 20 18 24 19" stroke="#52525b" strokeWidth="2" strokeLinecap="round" opacity="0.65" />
-      <path d="M66 23C68 19 72 18 76 19" stroke="#52525b" strokeWidth="2" strokeLinecap="round" opacity="0.65" />
-
-      {/* Cabeza */}
-      <circle cx="45" cy="48" r="18.5" fill="#18181b" />
-
-      {/* Mejillas suaves */}
-      <ellipse cx="30" cy="52" rx="6.5" ry="7.8" fill="#f7d5c3" />
-      <ellipse cx="60" cy="52" rx="6.5" ry="7.8" fill="#f7d5c3" />
-      <ellipse cx="29.5" cy="50.5" rx="3" ry="2" fill="#f29aa0" opacity="0.55" />
-      <ellipse cx="60.5" cy="50.5" rx="3" ry="2" fill="#f29aa0" opacity="0.55" />
-
-      {/* Hocico y boca sonriente */}
+      {/* Orejas redondeadas con sombra suave */}
+      <circle cx="21" cy="30" r="14.5" fill="#18181b" />
+      <circle cx="75" cy="30" r="14.5" fill="#18181b" />
       <path
-        d="M33 50C33 43 57 43 57 50C57 62 52 70 45 70C38 70 33 62 33 50Z"
-        fill="#fff1e8"
+        d="M13 24C15.5 19.5 20.5 18 25.5 19.5"
+        stroke="#6366f1"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        opacity="0.22"
       />
       <path
-        d="M36.5 56.5C40 60 50 60 53.5 56.5"
+        d="M70.5 19.5C75.5 18 80.5 19.5 83 24"
+        stroke="#6366f1"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        opacity="0.22"
+      />
+
+      {/* Cabeza */}
+      <circle cx="48" cy="51" r="20" fill="#18181b" />
+
+      {/* Mejillas y rostro claro */}
+      <ellipse cx="32" cy="55" rx="7.2" ry="8.5" fill="#f9dcc9" />
+      <ellipse cx="64" cy="55" rx="7.2" ry="8.5" fill="#f9dcc9" />
+      <ellipse cx="31" cy="53.5" rx="3.4" ry="2.2" fill="#f48fb1" opacity="0.45" />
+      <ellipse cx="65" cy="53.5" rx="3.4" ry="2.2" fill="#f48fb1" opacity="0.45" />
+
+      {/* Hocico y sonrisa amable */}
+      <path
+        d="M35 53C35 45.5 61 45.5 61 53C61 66.5 55.5 75 48 75C40.5 75 35 66.5 35 53Z"
+        fill="#fff3eb"
+      />
+      <path
+        d="M38.5 60.5C42.5 64.5 53.5 64.5 57.5 60.5"
         stroke="#27272a"
-        strokeWidth="2"
+        strokeWidth="2.1"
         strokeLinecap="round"
       />
       <path
-        d="M37.5 57.5C39.5 65.5 50.5 65.5 52.5 57.5C49 59.2 41 59.2 37.5 57.5Z"
-        fill="#d95b66"
+        d="M40 61.5C42 69.5 54 69.5 56 61.5C52 63.5 44 63.5 40 61.5Z"
+        fill="#dc5868"
         stroke="#27272a"
         strokeWidth="1.5"
         strokeLinejoin="round"
       />
-      <ellipse cx="45" cy="64.5" rx="4.5" ry="2.5" fill="#f28b96" />
+      <ellipse cx="48" cy="68.5" rx="4.8" ry="2.6" fill="#f38d9a" />
 
-      {/* Ojos altos con pestañas largas */}
-      <ellipse cx="39.5" cy="43.5" rx="3.4" ry="6.8" fill="#ffffff" stroke="#27272a" strokeWidth="1.5" />
-      <ellipse cx="50.5" cy="43.5" rx="3.4" ry="6.8" fill="#ffffff" stroke="#27272a" strokeWidth="1.5" />
-      <ellipse cx="39.8" cy="45" rx="1.7" ry="3.5" fill="#18181b" />
-      <ellipse cx="50.2" cy="45" rx="1.7" ry="3.5" fill="#18181b" />
-      <circle cx="39.1" cy="42.5" r="1" fill="#ffffff" />
-      <circle cx="49.5" cy="42.5" r="1" fill="#ffffff" />
+      {/* Ojos con brillo */}
+      <ellipse cx="42" cy="46.5" rx="3.6" ry="7.2" fill="#ffffff" stroke="#27272a" strokeWidth="1.5" />
+      <ellipse cx="54" cy="46.5" rx="3.6" ry="7.2" fill="#ffffff" stroke="#27272a" strokeWidth="1.5" />
+      <ellipse cx="42.4" cy="48" rx="1.8" ry="3.7" fill="#18181b" />
+      <ellipse cx="53.6" cy="48" rx="1.8" ry="3.7" fill="#18181b" />
+      <circle cx="41.5" cy="45.2" r="1.15" fill="#ffffff" />
+      <circle cx="52.7" cy="45.2" r="1.15" fill="#ffffff" />
 
       {/* Pestañas */}
       <path
-        d="M37 37L34.5 33.5M39.5 36.5L39 32.5M42 37.2L43.5 33.8"
+        d="M39 39.5L36.2 35.8M42 38.8L41.4 34.6M44.8 39.6L46.4 36"
         stroke="#18181b"
-        strokeWidth="1.6"
+        strokeWidth="1.7"
         strokeLinecap="round"
       />
       <path
-        d="M48 37.2L46.5 33.8M50.5 36.5L51 32.5M53 37L55.5 33.5"
+        d="M51.2 39.6L49.6 36M54 38.8L54.6 34.6M57 39.5L59.8 35.8"
         stroke="#18181b"
-        strokeWidth="1.6"
+        strokeWidth="1.7"
         strokeLinecap="round"
       />
 
       {/* Nariz ovalada */}
-      <ellipse cx="45" cy="50.5" rx="4.2" ry="2.8" fill="#18181b" />
-      <ellipse cx="43.8" cy="49.5" rx="1.4" ry="0.8" fill="#71717a" />
+      <ellipse cx="48" cy="54" rx="4.6" ry="3" fill="#18181b" />
+      <ellipse cx="46.6" cy="52.9" rx="1.5" ry="0.9" fill="#71717a" />
 
       {/* Gorro rojo de Navidad */}
       <path
-        d="M27 33C29 16 49 13 62 24C67 28 70 36 71 43L65 44C63 36 59 31 53 28L28 36L27 33Z"
+        d="M28 35C30.5 17 52 14 66 26C71.5 30.8 75 39 76 47L69.5 48C67.5 39.5 63 34 56.5 30.5L29 38.5L28 35Z"
         fill="#c82d35"
         stroke="#8f1d23"
         strokeWidth="1.4"
         strokeLinejoin="round"
       />
-      {/* Borde blanco mullido del gorro */}
+      {/* Borde blanco mullido */}
       <path
-        d="M25 32C33 27 49 27 61 34C63 35.2 63.5 38 61.5 39.5C51 34 35 34 26 39C23.8 37.5 23.5 33.5 25 32Z"
+        d="M26 34C35 28.5 52 28.5 65 36.5C67.2 37.8 67.6 40.8 65.5 42.3C54 36.5 36.5 36.5 27 41.8C24.5 40.2 24.2 35.8 26 34Z"
         fill="#ffffff"
         stroke="#cbd5e1"
         strokeWidth="1.3"
       />
-      {/* Pompón del gorro */}
-      <circle cx="68.5" cy="44.5" r="4.8" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.3" />
+      {/* Pompón */}
+      <circle cx="73" cy="48.5" r="5.2" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.3" />
 
-      {/* Acebo verde con bayas rojas en el gorro */}
-      <g transform="translate(26, 20)">
+      {/* Acebo verde y bayas rojas */}
+      <g transform="translate(27, 21)">
         <path
-          d="M8 10C3 9 0 6 2 3C5 3 8 5 9 8C11 5 14 3 17 4C18 7 15 10 10 10Z"
+          d="M8.5 10.5C3.2 9.5 0 6.2 2.2 3C5.2 3 8.5 5.2 9.5 8.5C11.5 5.2 14.8 3 18 4.2C19 7.5 15.8 10.5 10.5 10.5Z"
           fill="#2f7a4b"
           stroke="#1d5231"
           strokeWidth="1.2"
           strokeLinejoin="round"
         />
-        <circle cx="8.5" cy="9.5" r="2.1" fill="#dc2626" />
-        <circle cx="11.5" cy="9.5" r="2.1" fill="#dc2626" />
-        <circle cx="10" cy="11.8" r="2.1" fill="#dc2626" />
+        <circle cx="9" cy="10" r="2.2" fill="#dc2626" />
+        <circle cx="12.2" cy="10" r="2.2" fill="#dc2626" />
+        <circle cx="10.6" cy="12.5" r="2.2" fill="#dc2626" />
       </g>
 
-      {/* Emblema distintivo por pareja en la esquina inferior */}
+      {/* Detalle navideño por carta */}
       {tipo === 'minnie-regalo' && (
-        <g transform="translate(63, 63)">
-          <rect x="0" y="0" width="18" height="17" rx="3" fill="#c82d35" stroke="#8f1d23" strokeWidth="1.5" />
-          <path d="M9 0V17M0 8.5H18" stroke="#fffdf9" strokeWidth="2.2" />
+        <g transform="translate(69, 69)">
+          <rect
+            x="0"
+            y="0"
+            width="19"
+            height="18"
+            rx="3.2"
+            fill="#c82d35"
+            stroke="#8f1d23"
+            strokeWidth="1.5"
+          />
+          <path d="M9.5 0V18M0 9H19" stroke="#fffdf9" strokeWidth="2.3" />
         </g>
       )}
       {tipo === 'minnie-campana' && (
-        <g transform="translate(64, 63)">
+        <g transform="translate(70, 69)">
           <path
-            d="M9 2C5 2 2.5 5.5 2.5 10.5L1 14.5H17L15.5 10.5C15.5 5.5 13 2 9 2Z"
+            d="M9.5 2C5.2 2 2.5 5.8 2.5 11L1 15.5H18L16.5 11C16.5 5.8 13.8 2 9.5 2Z"
             fill="#eab308"
             stroke="#854d0e"
             strokeWidth="1.5"
           />
-          <circle cx="9" cy="17" r="2.3" fill="#b3262d" />
+          <circle cx="9.5" cy="18" r="2.4" fill="#b3262d" />
         </g>
       )}
       {tipo === 'minnie-arbol' && (
-        <g transform="translate(64, 62)">
-          <polygon points="9,1 1.5,11 16.5,11" fill="#2f7a4b" />
-          <polygon points="9,7 0.5,17 17.5,17" fill="#2f7a4b" />
-          <rect x="7" y="17" width="4" height="4" fill="#7c581e" />
+        <g transform="translate(70, 68)">
+          <polygon points="9.5,1 1.5,11.5 17.5,11.5" fill="#2f7a4b" />
+          <polygon points="9.5,7.5 0.5,18 18.5,18" fill="#2f7a4b" />
+          <rect x="7.5" y="18" width="4" height="4" fill="#7c581e" />
         </g>
       )}
       {tipo === 'minnie-baston' && (
-        <g transform="translate(66, 63)">
+        <g transform="translate(72, 69)">
           <path
-            d="M4 18V6.5C4 3.5 6.5 1 9.5 1C12.5 1 15 3.5 15 6.5"
+            d="M4 19V7C4 3.7 6.7 1 10 1C13.3 1 16 3.7 16 7"
             stroke="#c82d35"
-            strokeWidth="3.5"
+            strokeWidth="3.6"
             strokeLinecap="round"
           />
-          <path d="M4 13H10.5M4 7.5H9.5" stroke="#fffdf9" strokeWidth="1.6" />
+          <path d="M4 13.5H11M4 8H10" stroke="#fffdf9" strokeWidth="1.7" />
         </g>
       )}
       {tipo === 'minnie-estrella' && (
         <polygon
-          points="73,63 75.7,68.6 81.8,69.4 77.4,73.7 78.5,79.8 73,76.9 67.5,79.8 68.6,73.7 64.2,69.4 70.3,68.6"
+          points="79,69 81.8,74.8 88.2,75.7 83.6,80.2 84.7,86.6 79,83.6 73.3,86.6 74.4,80.2 69.8,75.7 76.2,74.8"
           fill="#facc15"
           stroke="#a16207"
           strokeWidth="1.3"
