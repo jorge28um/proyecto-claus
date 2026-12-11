@@ -128,6 +128,52 @@ function elegir(lista, actual) {
   return opcion
 }
 
+function sonarCascabel() {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext
+  if (!AudioCtx) return
+
+  try {
+    const ctx = new AudioCtx()
+    if (ctx.state === 'suspended') {
+      ctx.resume()
+    }
+
+    const ahora = ctx.currentTime
+    const golpes = [
+      { inicio: 0, duracion: 0.16, freqs: [2349.32, 3135.96, 4186.01] },
+      { inicio: 0.085, duracion: 0.2, freqs: [2637.02, 3520.0, 4698.63] },
+    ]
+
+    golpes.forEach(({ inicio, duracion, freqs }) => {
+      freqs.forEach((frecuencia, idx) => {
+        const osc = ctx.createOscillator()
+        const ganancia = ctx.createGain()
+
+        osc.type = idx === 0 ? 'triangle' : 'sine'
+        osc.frequency.setValueAtTime(frecuencia, ahora + inicio)
+        osc.frequency.exponentialRampToValueAtTime(frecuencia * 0.96, ahora + inicio + duracion)
+
+        const pico = idx === 0 ? 0.11 : 0.055
+        ganancia.gain.setValueAtTime(0.0001, ahora + inicio)
+        ganancia.gain.exponentialRampToValueAtTime(pico, ahora + inicio + 0.012)
+        ganancia.gain.exponentialRampToValueAtTime(0.0001, ahora + inicio + duracion)
+
+        osc.connect(ganancia)
+        ganancia.connect(ctx.destination)
+
+        osc.start(ahora + inicio)
+        osc.stop(ahora + inicio + duracion + 0.02)
+      })
+    })
+
+    setTimeout(() => {
+      ctx.close().catch(() => {})
+    }, 500)
+  } catch {
+    // Si el navegador bloquea el audio, no interrumpe el saludo
+  }
+}
+
 let turno = 0
 function leerEnVoz(texto, alIniciar, alTerminar) {
   if (!('speechSynthesis' in window)) return false
@@ -268,6 +314,7 @@ function App() {
   }
 
   function saludar() {
+    sonarCascabel()
     setSaludado(true)
     decir('saludo')
   }
