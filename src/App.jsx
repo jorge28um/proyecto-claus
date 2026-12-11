@@ -128,6 +128,26 @@ function elegir(lista, actual) {
   return opcion
 }
 
+let audioSantaActual = null
+
+function reproducirAudioSanta(alIniciar, alTerminar) {
+  if (audioSantaActual) {
+    audioSantaActual.pause()
+    audioSantaActual.currentTime = 0
+  }
+
+  const audio = new Audio('/santa-voz.mp3')
+  audioSantaActual = audio
+
+  audio.onplay = () => alIniciar?.()
+  audio.onended = () => alTerminar?.()
+  audio.onerror = () => alTerminar?.()
+
+  return audio.play().catch(() => {
+    alTerminar?.()
+  })
+}
+
 let turno = 0
 function leerEnVoz(texto, alIniciar, alTerminar) {
   if (!('speechSynthesis' in window)) return false
@@ -215,21 +235,23 @@ function App() {
 
   useEffect(() => {
     window.speechSynthesis?.getVoices()
-    return () => window.speechSynthesis?.cancel()
+    return () => {
+      window.speechSynthesis?.cancel()
+      if (audioSantaActual) {
+        audioSantaActual.pause()
+        audioSantaActual = null
+      }
+    }
   }, [])
 
   function hablarTexto(texto) {
     setFrase(texto)
-    const hayVoz = leerEnVoz(
-      texto,
+    window.speechSynthesis?.cancel()
+
+    reproducirAudioSanta(
       () => setHablando(true),
       () => setHablando(false)
     )
-
-    if (!hayVoz) {
-      setHablando(true)
-      setTimeout(() => setHablando(false), 3000)
-    }
   }
 
   function decir(tipo) {

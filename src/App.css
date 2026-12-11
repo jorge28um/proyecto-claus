@@ -461,6 +461,7 @@ button:focus-visible {
     animation: none;
   }
 }
+
 .tetris-box {
   display: flex;
   flex-direction: column;
@@ -511,6 +512,7 @@ button:focus-visible {
   font-weight: 600;
   color: var(--verde);
 }
+
 .zona-fotos {
   margin-top: 1.25rem;
 }
