@@ -1,16 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 
 const CARTAS_BASE = [
-  { id: 'mickey-gorro', nombre: 'Mickey Gorro' },
-  { id: 'mickey-regalo', nombre: 'Mickey Regalo' },
-  { id: 'mickey-campana', nombre: 'Mickey Campana' },
-  { id: 'mickey-arbol', nombre: 'Mickey Árbol' },
-  { id: 'mickey-baston', nombre: 'Mickey Bastón' },
-  { id: 'mickey-estrella', nombre: 'Mickey Estrella' },
+  { id: 'carta-1', nombre: 'Navidad Regalo' },
+  { id: 'carta-2', nombre: 'Navidad Campana' },
+  { id: 'carta-3', nombre: 'Navidad Árbol' },
+  { id: 'carta-4', nombre: 'Navidad Bastón' },
+  { id: 'carta-5', nombre: 'Navidad Estrella' },
+  { id: 'carta-6', nombre: 'Navidad Cascabel' },
 ]
 
 function obtenerPersonajePorPartida(numeroPartida) {
-  // Próximos 6 juegos: 1-2 Mickey, 3-4 Pluto, 5-6 Goofy
   if (numeroPartida <= 2) return 'mickey'
   if (numeroPartida <= 4) return 'pluto'
   if (numeroPartida <= 6) return 'goofy'
@@ -25,30 +24,31 @@ function construirMazo(numeroPartida) {
       return {
         ...item,
         personaje: 'pluto',
-        nombre: item.nombre.replace('Mickey', 'Pluto'),
+        nombre: `${item.nombre} · Pluto`,
       }
     }
     if (personaje === 'goofy') {
       return {
         ...item,
         personaje: 'goofy',
-        nombre: item.nombre.replace('Mickey', 'Goofy'),
+        nombre: `${item.nombre} · Goofy`,
       }
     }
     if (personaje === 'aleatorio') {
       const pool = ['mickey', 'pluto', 'goofy']
       const elegido = pool[Math.floor(Math.random() * pool.length)]
-      const prefijo =
+      const etiqueta =
         elegido === 'pluto' ? 'Pluto' : elegido === 'goofy' ? 'Goofy' : 'Mickey'
       return {
         ...item,
         personaje: elegido,
-        nombre: item.nombre.replace('Mickey', prefijo),
+        nombre: `${item.nombre} · ${etiqueta}`,
       }
     }
     return {
       ...item,
       personaje: 'mickey',
+      nombre: `${item.nombre} · Mickey`,
     }
   })
 
@@ -69,153 +69,285 @@ function construirMazo(numeroPartida) {
   return duplicadas
 }
 
-function RostroPersonaje({ personaje }) {
-  if (personaje === 'pluto') {
-    return (
-      <g>
-        {/* Orejas caídas de Pluto */}
-        <path
-          d="M24 38C14 40 11 54 17 62C21 66 26 60 27 50Z"
-          fill="#e59a3c"
-          stroke="#7c4a12"
-          strokeWidth="1.6"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M66 38C76 40 79 54 73 62C69 66 64 60 63 50Z"
-          fill="#e59a3c"
-          stroke="#7c4a12"
-          strokeWidth="1.6"
-          strokeLinejoin="round"
-        />
-        {/* Cabeza y hocico */}
-        <circle cx="45" cy="46" r="18" fill="#f3ad4b" stroke="#7c4a12" strokeWidth="1.5" />
-        <ellipse cx="45" cy="54" rx="13" ry="10.5" fill="#fbd288" stroke="#7c4a12" strokeWidth="1.4" />
-        {/* Ojos */}
-        <ellipse cx="39" cy="41" rx="3.4" ry="5.5" fill="#ffffff" stroke="#27272a" strokeWidth="1.4" />
-        <ellipse cx="51" cy="41" rx="3.4" ry="5.5" fill="#ffffff" stroke="#27272a" strokeWidth="1.4" />
-        <circle cx="39.5" cy="42.2" r="1.7" fill="#18181b" />
-        <circle cx="50.5" cy="42.2" r="1.7" fill="#18181b" />
-        <circle cx="38.8" cy="40.5" r="0.9" fill="#ffffff" />
-        <circle cx="49.8" cy="40.5" r="0.9" fill="#ffffff" />
-        {/* Nariz y sonrisa */}
-        <ellipse cx="45" cy="49.5" rx="4.6" ry="3.2" fill="#18181b" />
-        <path d="M36 58C40.5 62 49.5 62 54 58" stroke="#7c4a12" strokeWidth="1.8" strokeLinecap="round" />
-        {/* Collar navideño verde */}
-        <path d="M29 65C36 69 54 69 61 65" stroke="#2f7a4b" strokeWidth="4.2" strokeLinecap="round" />
-        <circle cx="45" cy="68" r="3" fill="#c82d35" />
-        {/* Gorro navideño */}
-        <path
-          d="M28 31C30 16 49 13 61 23L55 31H28Z"
-          fill="#c82d35"
-          stroke="#8f1d23"
-          strokeWidth="1.4"
-          strokeLinejoin="round"
-        />
-        <rect x="26" y="29" width="31" height="5.5" rx="2.7" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.2" />
-        <circle cx="62" cy="23" r="4.2" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.2" />
-      </g>
-    )
-  }
-
-  if (personaje === 'goofy') {
-    return (
-      <g>
-        {/* Orejas largas de Goofy */}
-        <path
-          d="M23 39C12 42 10 58 17 65C21 68 26 61 27 50Z"
-          fill="#18181b"
-          stroke="#27272a"
-          strokeWidth="1.4"
-        />
-        <path
-          d="M67 39C78 42 80 58 73 65C69 68 64 61 63 50Z"
-          fill="#18181b"
-          stroke="#27272a"
-          strokeWidth="1.4"
-        />
-        {/* Cabeza */}
-        <circle cx="45" cy="46" r="18" fill="#18181b" />
-        {/* Hocico alargado y simpático */}
-        <path
-          d="M34 46C34 41 56 41 56 46C58 55 55 67 45 68C35 67 32 55 34 46Z"
-          fill="#f7d5c3"
-          stroke="#27272a"
-          strokeWidth="1.4"
-        />
-        {/* Ojos */}
-        <ellipse cx="39.5" cy="41.5" rx="3.5" ry="5.5" fill="#ffffff" stroke="#27272a" strokeWidth="1.4" />
-        <ellipse cx="50.5" cy="41.5" rx="3.5" ry="5.5" fill="#ffffff" stroke="#27272a" strokeWidth="1.4" />
-        <circle cx="40" cy="42.5" r="1.7" fill="#18181b" />
-        <circle cx="50" cy="42.5" r="1.7" fill="#18181b" />
-        {/* Nariz oscura */}
-        <ellipse cx="45" cy="51.5" rx="4.8" ry="3.2" fill="#18181b" />
-        {/* Sonrisa amplia de Goofy */}
-        <path
-          d="M35 58.5C40 64.5 50 64.5 55 58.5"
-          stroke="#27272a"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-        <rect x="42.5" y="61" width="5" height="4" rx="1" fill="#ffffff" stroke="#27272a" strokeWidth="1.1" />
-        {/* Gorro navideño */}
-        <path
-          d="M28 31C30 16 49 13 61 23L55 31H28Z"
-          fill="#c82d35"
-          stroke="#8f1d23"
-          strokeWidth="1.4"
-          strokeLinejoin="round"
-        />
-        <rect x="26" y="29" width="31" height="5.5" rx="2.7" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.2" />
-        <circle cx="62" cy="23" r="4.2" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.2" />
-      </g>
-    )
-  }
-
+function IlustracionMickey() {
   return (
     <g>
-      {/* Orejas redondas de Mickey */}
-      <circle cx="21" cy="30" r="14" fill="#18181b" />
-      <circle cx="69" cy="30" r="14" fill="#18181b" />
-      {/* Cabeza */}
-      <circle cx="45" cy="49" r="18.5" fill="#18181b" />
-      {/* Carita y hocico alegre */}
-      <ellipse cx="31" cy="53" rx="6.8" ry="8" fill="#f9dcc9" />
-      <ellipse cx="59" cy="53" rx="6.8" ry="8" fill="#f9dcc9" />
+      <defs>
+        <radialGradient id="mickeyPielGrad" cx="45%" cy="35%" r="65%">
+          <stop offset="0%" stopColor="#fff5ed" />
+          <stop offset="75%" stopColor="#f8decb" />
+          <stop offset="100%" stopColor="#e8be9e" />
+        </radialGradient>
+        <linearGradient id="gorroRojoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#e3343e" />
+          <stop offset="100%" stopColor="#9e1920" />
+        </linearGradient>
+      </defs>
+
+      {/* Orejas grandes */}
+      <circle cx="21" cy="29" r="15.5" fill="#17171a" />
+      <circle cx="75" cy="29" r="15.5" fill="#17171a" />
       <path
-        d="M33 51C33 44 57 44 57 51C57 63.5 52 71.5 45 71.5C38 71.5 33 63.5 33 51Z"
-        fill="#fff3eb"
+        d="M12 22C15 17 20 15.5 25 17"
+        stroke="#4b5563"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        opacity="0.55"
       />
-      {/* Ojos con brillo */}
-      <ellipse cx="40" cy="44.5" rx="3.4" ry="6.6" fill="#ffffff" stroke="#27272a" strokeWidth="1.5" />
-      <ellipse cx="50" cy="44.5" rx="3.4" ry="6.6" fill="#ffffff" stroke="#27272a" strokeWidth="1.5" />
-      <circle cx="40.3" cy="46" r="1.7" fill="#18181b" />
-      <circle cx="49.7" cy="46" r="1.7" fill="#18181b" />
-      <circle cx="39.5" cy="43.5" r="1" fill="#ffffff" />
-      <circle cx="48.9" cy="43.5" r="1" fill="#ffffff" />
-      {/* Nariz y sonrisa */}
-      <ellipse cx="45" cy="52" rx="4.4" ry="2.9" fill="#18181b" />
       <path
-        d="M37.5 58.5C41 62.5 49 62.5 52.5 58.5"
-        stroke="#27272a"
-        strokeWidth="2"
+        d="M71 17C76 15.5 81 17 84 22"
+        stroke="#4b5563"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        opacity="0.55"
+      />
+
+      {/* Cabeza */}
+      <circle cx="48" cy="52" r="21" fill="#17171a" />
+
+      {/* Mejillas y hocico */}
+      <ellipse cx="31" cy="55" rx="7.8" ry="9.2" fill="url(#mickeyPielGrad)" />
+      <ellipse cx="65" cy="55" rx="7.8" ry="9.2" fill="url(#mickeyPielGrad)" />
+      <path
+        d="M34 52C34 44 62 44 62 52C62 67 56.5 76.5 48 76.5C39.5 76.5 34 67 34 52Z"
+        fill="url(#mickeyPielGrad)"
+      />
+
+      {/* Sonrisa alegre */}
+      <path
+        d="M37.5 60.5C41.5 65.5 54.5 65.5 58.5 60.5"
+        stroke="#1f1d20"
+        strokeWidth="2.2"
         strokeLinecap="round"
       />
-      {/* Gorro navideño con borde blanco y pompón */}
       <path
-        d="M27 33C29.5 16 49 13 62 24C67 28.5 70 36 71 43L65 44C63 36.5 59 31.5 53 28.5L28 36L27 33Z"
-        fill="#c82d35"
-        stroke="#8f1d23"
-        strokeWidth="1.4"
+        d="M39.5 61.5C41.8 69.5 54.2 69.5 56.5 61.5C52.5 63.5 43.5 63.5 39.5 61.5Z"
+        fill="#d64554"
+        stroke="#1f1d20"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <ellipse cx="48" cy="68" rx="4.5" ry="2.2" fill="#f07d89" />
+
+      {/* Ojos con brillo */}
+      <ellipse cx="42" cy="46.5" rx="3.9" ry="7.6" fill="#ffffff" stroke="#1f1d20" strokeWidth="1.6" />
+      <ellipse cx="54" cy="46.5" rx="3.9" ry="7.6" fill="#ffffff" stroke="#1f1d20" strokeWidth="1.6" />
+      <ellipse cx="42.4" cy="48.2" rx="1.9" ry="4" fill="#17171a" />
+      <ellipse cx="53.6" cy="48.2" rx="1.9" ry="4" fill="#17171a" />
+      <circle cx="41.4" cy="45" r="1.25" fill="#ffffff" />
+      <circle cx="52.6" cy="45" r="1.25" fill="#ffffff" />
+
+      {/* Nariz */}
+      <ellipse cx="48" cy="54.5" rx="5" ry="3.3" fill="#17171a" />
+      <ellipse cx="46.4" cy="53.3" rx="1.6" ry="0.9" fill="#6b7280" />
+
+      {/* Gorro navideño */}
+      <path
+        d="M27 34C30 16 53 13 67 25C73 30 76.5 38.5 77.5 46.5L71 47.5C69 39 64.5 33.5 57.5 30L28.5 38L27 34Z"
+        fill="url(#gorroRojoGrad)"
+        stroke="#7f151b"
+        strokeWidth="1.5"
         strokeLinejoin="round"
       />
       <path
-        d="M25 32C33.5 27 49 27 61 34.5C63 35.8 63.5 38.5 61.5 40C51 34.5 35 34.5 26 39.5C23.8 38 23.5 33.8 25 32Z"
+        d="M25 33C34.5 27.5 53 27.5 66 35.5C68.2 37 68.5 40 66.5 41.5C55 35.5 36 35.5 26 41C23.5 39.2 23.2 34.8 25 33Z"
+        fill="#ffffff"
+        stroke="#cbd5e1"
+        strokeWidth="1.4"
+      />
+      <circle cx="74.5" cy="47.5" r="5.4" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.4" />
+
+      {/* Acebo con bayas */}
+      <g transform="translate(27, 20)">
+        <path
+          d="M9 10.5C3.5 9.5 0 6 2.5 2.8C5.5 2.8 9 5.2 10 8.5C12 5.2 15.5 2.8 18.5 4C19.5 7.5 16 10.5 10.5 10.5Z"
+          fill="#2e7d4b"
+          stroke="#194d2c"
+          strokeWidth="1.3"
+          strokeLinejoin="round"
+        />
+        <circle cx="9.2" cy="10.2" r="2.2" fill="#dc2626" />
+        <circle cx="12.5" cy="10.2" r="2.2" fill="#dc2626" />
+        <circle cx="10.8" cy="12.8" r="2.2" fill="#dc2626" />
+      </g>
+    </g>
+  )
+}
+
+function IlustracionPluto() {
+  return (
+    <g>
+      <defs>
+        <linearGradient id="plutoPelajeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#ffc35c" />
+          <stop offset="100%" stopColor="#e28b28" />
+        </linearGradient>
+        <linearGradient id="plutoHocicoGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#ffe7b3" />
+          <stop offset="100%" stopColor="#f5be62" />
+        </linearGradient>
+      </defs>
+
+      {/* Orejas caídas */}
+      <path
+        d="M23 39C11 42 8 59 16 68C21 73 27 65 28 53Z"
+        fill="#d97d1e"
+        stroke="#6e3b0c"
+        strokeWidth="1.7"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M73 39C85 42 88 59 80 68C75 73 69 65 68 53Z"
+        fill="#d97d1e"
+        stroke="#6e3b0c"
+        strokeWidth="1.7"
+        strokeLinejoin="round"
+      />
+
+      {/* Cabeza */}
+      <circle cx="48" cy="48" r="20.5" fill="url(#plutoPelajeGrad)" stroke="#6e3b0c" strokeWidth="1.6" />
+
+      {/* Hocico expresivo */}
+      <path
+        d="M32 50C32 43 64 43 64 50C66 60 60 71 48 71C36 71 30 60 32 50Z"
+        fill="url(#plutoHocicoGrad)"
+        stroke="#6e3b0c"
+        strokeWidth="1.5"
+      />
+      <path
+        d="M36 53C36 48 60 48 60 53C60 61 55 66 48 66C41 66 36 61 36 53Z"
+        fill="#fff4d6"
+      />
+
+      {/* Ojos */}
+      <ellipse cx="41.5" cy="42.5" rx="3.8" ry="6.2" fill="#ffffff" stroke="#1f1d20" strokeWidth="1.5" />
+      <ellipse cx="54.5" cy="42.5" rx="3.8" ry="6.2" fill="#ffffff" stroke="#1f1d20" strokeWidth="1.5" />
+      <ellipse cx="42" cy="43.8" rx="1.9" ry="3.2" fill="#17171a" />
+      <ellipse cx="54" cy="43.8" rx="1.9" ry="3.2" fill="#17171a" />
+      <circle cx="41.2" cy="41.6" r="1.1" fill="#ffffff" />
+      <circle cx="53.2" cy="41.6" r="1.1" fill="#ffffff" />
+
+      {/* Nariz y sonrisa */}
+      <ellipse cx="48" cy="51.5" rx="5.4" ry="3.7" fill="#17171a" />
+      <ellipse cx="46.3" cy="50.3" rx="1.7" ry="1" fill="#6b7280" />
+      <path
+        d="M37.5 60.5C42.5 65.5 53.5 65.5 58.5 60.5"
+        stroke="#6e3b0c"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+
+      {/* Collar navideño */}
+      <path
+        d="M28 69C37 74.5 59 74.5 68 69"
+        stroke="#c82d35"
+        strokeWidth="5.2"
+        strokeLinecap="round"
+      />
+      <circle cx="48" cy="73" r="3.8" fill="#facc15" stroke="#854d0e" strokeWidth="1.3" />
+
+      {/* Gorro navideño */}
+      <path
+        d="M28 32C31 15 52 12 65 23C70.5 27.8 73.5 35 74.5 42L68.5 43C66.5 35.5 62.5 31 56 28L29 35L28 32Z"
+        fill="#c82d35"
+        stroke="#7f151b"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M26 31C35 26 52 26 64 33.5C66 34.8 66.4 37.5 64.5 39C53.5 33.5 36.5 33.5 27 38.5C24.8 37 24.5 32.8 26 31Z"
         fill="#ffffff"
         stroke="#cbd5e1"
         strokeWidth="1.3"
       />
-      <circle cx="68.5" cy="44.5" r="4.8" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.3" />
+      <circle cx="71.5" cy="43" r="4.8" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.3" />
+    </g>
+  )
+}
+
+function IlustracionGoofy() {
+  return (
+    <g>
+      <defs>
+        <linearGradient id="goofyHocicoGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#ffe7d6" />
+          <stop offset="100%" stopColor="#f2c4a2" />
+        </linearGradient>
+      </defs>
+
+      {/* Orejas largas */}
+      <path
+        d="M22 40C10 44 8 63 16 71C21 76 27 67 28 54Z"
+        fill="#17171a"
+        stroke="#27272a"
+        strokeWidth="1.5"
+      />
+      <path
+        d="M74 40C86 44 88 63 80 71C75 76 69 67 68 54Z"
+        fill="#17171a"
+        stroke="#27272a"
+        strokeWidth="1.5"
+      />
+
+      {/* Cabeza */}
+      <circle cx="48" cy="48" r="20.5" fill="#17171a" />
+
+      {/* Hocico y mandíbula simpática */}
+      <path
+        d="M34 47C34 41 62 41 62 47C65 58 61 73 48 74C35 73 31 58 34 47Z"
+        fill="url(#goofyHocicoGrad)"
+        stroke="#5c3a21"
+        strokeWidth="1.5"
+      />
+      <ellipse cx="48" cy="64" rx="10" ry="7.5" fill="#fff3e8" />
+
+      {/* Ojos con párpados suaves */}
+      <ellipse cx="41.5" cy="42.5" rx="3.8" ry="6" fill="#ffffff" stroke="#1f1d20" strokeWidth="1.5" />
+      <ellipse cx="54.5" cy="42.5" rx="3.8" ry="6" fill="#ffffff" stroke="#1f1d20" strokeWidth="1.5" />
+      <path d="M38 40.5C39.5 38.5 43.5 38.5 45 40.5" stroke="#17171a" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M51 40.5C52.5 38.5 56.5 38.5 58 40.5" stroke="#17171a" strokeWidth="1.6" strokeLinecap="round" />
+      <circle cx="42" cy="43.8" r="1.8" fill="#17171a" />
+      <circle cx="54" cy="43.8" r="1.8" fill="#17171a" />
+      <circle cx="41.2" cy="42.2" r="1" fill="#ffffff" />
+      <circle cx="53.2" cy="42.2" r="1" fill="#ffffff" />
+
+      {/* Nariz */}
+      <ellipse cx="48" cy="53.5" rx="5.4" ry="3.6" fill="#17171a" />
+      <ellipse cx="46.3" cy="52.3" rx="1.7" ry="0.9" fill="#6b7280" />
+
+      {/* Sonrisa con diente */}
+      <path
+        d="M36.5 61C42 67.5 54 67.5 59.5 61"
+        stroke="#3b2314"
+        strokeWidth="2.1"
+        strokeLinecap="round"
+      />
+      <rect
+        x="45"
+        y="64"
+        width="6"
+        height="4.5"
+        rx="1.2"
+        fill="#ffffff"
+        stroke="#3b2314"
+        strokeWidth="1.2"
+      />
+
+      {/* Gorro navideño */}
+      <path
+        d="M28 32C31 15 52 12 65 23C70.5 27.8 73.5 35 74.5 42L68.5 43C66.5 35.5 62.5 31 56 28L29 35L28 32Z"
+        fill="#c82d35"
+        stroke="#7f151b"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M26 31C35 26 52 26 64 33.5C66 34.8 66.4 37.5 64.5 39C53.5 33.5 36.5 33.5 27 38.5C24.8 37 24.5 32.8 26 31Z"
+        fill="#ffffff"
+        stroke="#cbd5e1"
+        strokeWidth="1.3"
+      />
+      <circle cx="71.5" cy="43" r="4.8" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.3" />
     </g>
   )
 }
@@ -229,60 +361,69 @@ function DibujoCartaMickey({ tipo, personaje = 'mickey' }) {
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
-      <RostroPersonaje personaje={personaje} />
+      {personaje === 'pluto' && <IlustracionPluto />}
+      {personaje === 'goofy' && <IlustracionGoofy />}
+      {personaje !== 'pluto' && personaje !== 'goofy' && <IlustracionMickey />}
 
       {/* Motivo navideño en la esquina inferior derecha */}
-      {tipo === 'mickey-regalo' && (
-        <g transform="translate(69, 69)">
+      {tipo === 'carta-1' && (
+        <g transform="translate(70, 70)">
           <rect
             x="0"
             y="0"
-            width="19"
-            height="18"
-            rx="3.2"
+            width="18"
+            height="17"
+            rx="3"
             fill="#c82d35"
-            stroke="#8f1d23"
+            stroke="#7f151b"
             strokeWidth="1.5"
           />
-          <path d="M9.5 0V18M0 9H19" stroke="#fffdf9" strokeWidth="2.3" />
+          <path d="M9 0V17M0 8.5H18" stroke="#fffdf9" strokeWidth="2.2" />
         </g>
       )}
-      {tipo === 'mickey-campana' && (
-        <g transform="translate(70, 69)">
+      {tipo === 'carta-2' && (
+        <g transform="translate(71, 70)">
           <path
-            d="M9.5 2C5.2 2 2.5 5.8 2.5 11L1 15.5H18L16.5 11C16.5 5.8 13.8 2 9.5 2Z"
+            d="M9 2C5 2 2.5 5.5 2.5 10.5L1 15H17L15.5 10.5C15.5 5.5 13 2 9 2Z"
             fill="#eab308"
             stroke="#854d0e"
             strokeWidth="1.5"
           />
-          <circle cx="9.5" cy="18" r="2.4" fill="#b3262d" />
+          <circle cx="9" cy="17.2" r="2.2" fill="#b3262d" />
         </g>
       )}
-      {tipo === 'mickey-arbol' && (
-        <g transform="translate(70, 68)">
-          <polygon points="9.5,1 1.5,11.5 17.5,11.5" fill="#2f7a4b" />
-          <polygon points="9.5,7.5 0.5,18 18.5,18" fill="#2f7a4b" />
-          <rect x="7.5" y="18" width="4" height="4" fill="#7c581e" />
+      {tipo === 'carta-3' && (
+        <g transform="translate(71, 69)">
+          <polygon points="9,1 1.5,11 16.5,11" fill="#2e7d4b" />
+          <polygon points="9,7 0.5,17 17.5,17" fill="#2e7d4b" />
+          <rect x="7.2" y="17" width="3.6" height="4" fill="#7c581e" />
         </g>
       )}
-      {tipo === 'mickey-baston' && (
-        <g transform="translate(72, 69)">
+      {tipo === 'carta-4' && (
+        <g transform="translate(73, 70)">
           <path
-            d="M4 19V7C4 3.7 6.7 1 10 1C13.3 1 16 3.7 16 7"
+            d="M4 18V6.5C4 3.5 6.5 1 9.5 1C12.5 1 15 3.5 15 6.5"
             stroke="#c82d35"
-            strokeWidth="3.6"
+            strokeWidth="3.5"
             strokeLinecap="round"
           />
-          <path d="M4 13.5H11M4 8H10" stroke="#fffdf9" strokeWidth="1.7" />
+          <path d="M4 13H10.5M4 7.5H9.5" stroke="#fffdf9" strokeWidth="1.6" />
         </g>
       )}
-      {tipo === 'mickey-estrella' && (
+      {tipo === 'carta-5' && (
         <polygon
-          points="79,69 81.8,74.8 88.2,75.7 83.6,80.2 84.7,86.6 79,83.6 73.3,86.6 74.4,80.2 69.8,75.7 76.2,74.8"
+          points="79,70 81.7,75.5 87.8,76.4 83.4,80.7 84.5,86.8 79,83.9 73.5,86.8 74.6,80.7 70.2,76.4 76.3,75.5"
           fill="#facc15"
           stroke="#a16207"
           strokeWidth="1.3"
         />
+      )}
+      {tipo === 'carta-6' && (
+        <g transform="translate(71, 71)">
+          <circle cx="9" cy="9" r="7.5" fill="#f59e0b" stroke="#92400e" strokeWidth="1.5" />
+          <path d="M2.5 9H15.5" stroke="#b3262d" strokeWidth="2" />
+          <circle cx="9" cy="12" r="1.8" fill="#78350f" />
+        </g>
       )}
     </svg>
   )
