@@ -118,48 +118,94 @@ const BOTONES = [
   { tipo: 'juego', etiqueta: 'Juegos', forma: 'trineo' },
 ]
 
-function FormaBotonNavidad({ forma }) {
+ffunction FormaBotonNavidad({ forma }) {
   if (forma === 'trineo') {
     return (
       <svg
         className="silueta-svg"
-        viewBox="0 0 180 124"
+        viewBox="0 0 96 64"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
       >
-        {/* Patines curvados del trineo */}
+        {/* Patines dorados y rojos */}
         <path
-          d="M18 103H144C154 103 162 95 162 85"
+          d="M12 55H76C81 55 85 51 85 46"
           stroke="#b3262d"
-          strokeWidth="4.5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M48 82V103M128 82V103"
-          stroke="#9e7632"
-          strokeWidth="4"
-          strokeLinecap="round"
-        />
-        {/* Cuerpo principal del trineo */}
-        <path
-          d="M20 26H42L55 82H142C152 82 159 73 157 63L153 47H62L48 16H20V26Z"
-          fill="#fffaf0"
-          stroke="#bd954b"
           strokeWidth="3"
+          strokeLinecap="round"
+        />
+        <path
+          d="M28 43V55M68 43V55"
+          stroke="#9e7632"
+          strokeWidth="2.6"
+          strokeLinecap="round"
+        />
+        {/* Regalo asomando en el trineo */}
+        <rect x="48" y="13" width="15" height="14" rx="2" fill="#e86b6b" stroke="#8f1d23" strokeWidth="1.6" />
+        <path d="M55.5 13V27M48 20H63" stroke="#fff9ee" strokeWidth="1.6" />
+        {/* Cuerpo del trineo */}
+        <path
+          d="M14 18H25L32 43H75C80 43 83 39 82 34L80 26H35L28 12H14V18Z"
+          fill="#fffaf0"
+          stroke="#b3262d"
+          strokeWidth="2.4"
           strokeLinejoin="round"
         />
-        {/* Banda decorativa roja y dorada */}
-        <path
-          d="M57 69H151"
-          stroke="#b3262d"
-          strokeWidth="3.5"
-          strokeLinecap="round"
-        />
-        <circle cx="32" cy="21" r="3" fill="#bd954b" />
+        <path d="M33 35H79" stroke="#bd954b" strokeWidth="2.4" strokeLinecap="round" />
       </svg>
     )
   }
+
+  return (
+    <svg
+      className="silueta-svg"
+      viewBox="0 0 96 64"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      {/* Astas */}
+      <path
+        d="M35 19C29 13 28 7 31 4M31 12L24 10M32 8L37 5"
+        stroke="#855e20"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M61 19C67 13 68 7 65 4M65 12L72 10M64 8L59 5"
+        stroke="#855e20"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Orejas */}
+      <ellipse cx="29" cy="24" rx="6.5" ry="3.5" transform="rotate(-16 29 24)" fill="#f3e2c3" stroke="#bd954b" strokeWidth="1.8" />
+      <ellipse cx="67" cy="24" rx="6.5" ry="3.5" transform="rotate(16 67 24)" fill="#f3e2c3" stroke="#bd954b" strokeWidth="1.8" />
+      {/* Cabeza de reno */}
+      <path
+        d="M34 25C34 15 41 12 48 12C55 12 62 15 62 25C63 37 57 49 48 53C39 49 33 37 34 25Z"
+        fill="#d9a46b"
+        stroke="#855e20"
+        strokeWidth="2.2"
+      />
+      {/* Hocico claro */}
+      <ellipse cx="48" cy="40" rx="10" ry="7.5" fill="#fffaf0" />
+      {/* Bufanda navideña */}
+      <path
+        d="M36 51C42 56 54 56 60 51"
+        stroke="#b3262d"
+        strokeWidth="4.5"
+        strokeLinecap="round"
+      />
+      {/* Ojos y nariz roja */}
+      <circle cx="42.5" cy="28" r="2" fill="#3c281a" />
+      <circle cx="53.5" cy="28" r="2" fill="#3c281a" />
+      <circle cx="48" cy="35" r="3.6" fill="#c82d35" />
+    </svg>
+  )
+}
 
   return (
     <svg
