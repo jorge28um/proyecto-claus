@@ -128,7 +128,6 @@ function FormaBotonNavidad({ forma }) {
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
       >
-        {/* Patines dorados y rojos */}
         <path
           d="M12 55H76C81 55 85 51 85 46"
           stroke="#b3262d"
@@ -141,10 +140,21 @@ function FormaBotonNavidad({ forma }) {
           strokeWidth="2.6"
           strokeLinecap="round"
         />
-        {/* Regalo asomando en el trineo */}
-        <rect x="48" y="13" width="15" height="14" rx="2" fill="#e86b6b" stroke="#8f1d23" strokeWidth="1.6" />
-        <path d="M55.5 13V27M48 20H63" stroke="#fff9ee" strokeWidth="1.6" />
-        {/* Cuerpo del trineo */}
+        <rect
+          x="48"
+          y="13"
+          width="15"
+          height="14"
+          rx="2"
+          fill="#e86b6b"
+          stroke="#8f1d23"
+          strokeWidth="1.6"
+        />
+        <path
+          d="M55.5 13V27M48 20H63"
+          stroke="#fff9ee"
+          strokeWidth="1.6"
+        />
         <path
           d="M14 18H25L32 43H75C80 43 83 39 82 34L80 26H35L28 12H14V18Z"
           fill="#fffaf0"
@@ -152,7 +162,12 @@ function FormaBotonNavidad({ forma }) {
           strokeWidth="2.4"
           strokeLinejoin="round"
         />
-        <path d="M33 35H79" stroke="#bd954b" strokeWidth="2.4" strokeLinecap="round" />
+        <path
+          d="M33 35H79"
+          stroke="#bd954b"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+        />
       </svg>
     )
   }
@@ -165,7 +180,6 @@ function FormaBotonNavidad({ forma }) {
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
-      {/* Astas */}
       <path
         d="M35 19C29 13 28 7 31 4M31 12L24 10M32 8L37 5"
         stroke="#855e20"
@@ -180,89 +194,42 @@ function FormaBotonNavidad({ forma }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      {/* Orejas */}
-      <ellipse cx="29" cy="24" rx="6.5" ry="3.5" transform="rotate(-16 29 24)" fill="#f3e2c3" stroke="#bd954b" strokeWidth="1.8" />
-      <ellipse cx="67" cy="24" rx="6.5" ry="3.5" transform="rotate(16 67 24)" fill="#f3e2c3" stroke="#bd954b" strokeWidth="1.8" />
-      {/* Cabeza de reno */}
+      <ellipse
+        cx="29"
+        cy="24"
+        rx="6.5"
+        ry="3.5"
+        transform="rotate(-16 29 24)"
+        fill="#f3e2c3"
+        stroke="#bd954b"
+        strokeWidth="1.8"
+      />
+      <ellipse
+        cx="67"
+        cy="24"
+        rx="6.5"
+        ry="3.5"
+        transform="rotate(16 67 24)"
+        fill="#f3e2c3"
+        stroke="#bd954b"
+        strokeWidth="1.8"
+      />
       <path
         d="M34 25C34 15 41 12 48 12C55 12 62 15 62 25C63 37 57 49 48 53C39 49 33 37 34 25Z"
         fill="#d9a46b"
         stroke="#855e20"
         strokeWidth="2.2"
       />
-      {/* Hocico claro */}
       <ellipse cx="48" cy="40" rx="10" ry="7.5" fill="#fffaf0" />
-      {/* Bufanda navideña */}
       <path
         d="M36 51C42 56 54 56 60 51"
         stroke="#b3262d"
         strokeWidth="4.5"
         strokeLinecap="round"
       />
-      {/* Ojos y nariz roja */}
       <circle cx="42.5" cy="28" r="2" fill="#3c281a" />
       <circle cx="53.5" cy="28" r="2" fill="#3c281a" />
       <circle cx="48" cy="35" r="3.6" fill="#c82d35" />
-    </svg>
-  )
-}
-
-  return (
-    <svg
-      className="silueta-svg"
-      viewBox="0 0 180 124"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      {/* Astas ramificadas */}
-      <path
-        d="M54 31C43 21 40 11 46 5M47 20L34 16M49 13L57 8"
-        stroke="#855e20"
-        strokeWidth="3.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M126 31C137 21 140 11 134 5M133 20L146 16M131 13L123 8"
-        stroke="#855e20"
-        strokeWidth="3.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      {/* Orejas de reno */}
-      <ellipse
-        cx="42"
-        cy="42"
-        rx="11"
-        ry="5.5"
-        transform="rotate(-18 42 42)"
-        fill="#f2e2c4"
-        stroke="#bd954b"
-        strokeWidth="2.5"
-      />
-      <ellipse
-        cx="138"
-        cy="42"
-        rx="11"
-        ry="5.5"
-        transform="rotate(18 138 42)"
-        fill="#f2e2c4"
-        stroke="#bd954b"
-        strokeWidth="2.5"
-      />
-      {/* Cabeza de reno */}
-      <path
-        d="M52 44C52 27 69 21 90 21C111 21 128 27 128 44C130 69 119 102 90 110C61 102 50 69 52 44Z"
-        fill="#fffaf0"
-        stroke="#bd954b"
-        strokeWidth="3"
-      />
-      {/* Ojos y nariz roja */}
-      <circle cx="74" cy="40" r="2.8" fill="#4a3728" />
-      <circle cx="106" cy="40" r="2.8" fill="#4a3728" />
-      <circle cx="90" cy="48" r="5" fill="#c82d35" />
-      <circle cx="88.5" cy="46.5" r="1.5" fill="#ffb3b7" />
     </svg>
   )
 }
