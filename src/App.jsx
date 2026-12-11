@@ -118,6 +118,7 @@ const JUEGOS = [
 const BOTONES = [
   { tipo: 'mateo', etiqueta: 'Un mensaje para Mateo', forma: 'reno' },
   { tipo: 'fotos', etiqueta: 'Fotos', forma: 'trineo' },
+  { tipo: 'travesuras-mickey', etiqueta: 'Travesuras de Mickey', forma: 'reno' },
   { tipo: 'mensaje', etiqueta: 'Un mensaje de Santa', forma: 'reno' },
   { tipo: 'chiste', etiqueta: 'Cuéntame un chiste', forma: 'trineo' },
   { tipo: 'navidad', etiqueta: '¿Qué quieres para Navidad?', forma: 'reno' },
@@ -401,6 +402,7 @@ function App() {
   const [hablando, setHablando] = useState(false)
   const [saludado, setSaludado] = useState(false)
   const [mostrarFotos, setMostrarFotos] = useState(false)
+  const [mostrarTravesurasMickey, setMostrarTravesurasMickey] = useState(false)
   const [fotosSubidas, setFotosSubidas] = useState([])
   const [juegoActivo, setJuegoActivo] = useState(null)
   const [numeroSecreto, setNumeroSecreto] = useState(3)
@@ -468,11 +470,11 @@ function App() {
       id: `subida-${Date.now()}-${idx}`,
       src: URL.createObjectURL(archivo),
       titulo: archivo.name.replace(/\.[^/.]+$/, '') || `Foto ${idx + 1}`,
-      pie: '¡Ho, ho, ho! Qué bonita foto agregaste a la Navidad.',
+      pie: '¡Ho, ho, ho! Qué bonita travesura navideña agregaste.',
     }))
 
     setFotosSubidas((prev) => [...nuevas, ...prev])
-    hablarTexto('¡Ho, ho, ho! Qué linda foto nueva apareció en nuestra galería navideña.')
+    hablarTexto('¡Ho, ho, ho! Qué linda foto nueva apareció en Travesuras de Mickey.')
     e.target.value = ''
   }
 
@@ -480,6 +482,7 @@ function App() {
     if (tipo === 'fotos') {
       setJuegoActivo(null)
       setResultadoJuego('')
+      setMostrarTravesurasMickey(false)
       setMostrarFotos(true)
       hablarTexto(
         '¡Ho, ho, ho! Estas son algunas fotos que tengo tuyas, Mateo, y de tu hermanita.'
@@ -487,7 +490,19 @@ function App() {
       return
     }
 
+    if (tipo === 'travesuras-mickey') {
+      setJuegoActivo(null)
+      setResultadoJuego('')
+      setMostrarFotos(false)
+      setMostrarTravesurasMickey(true)
+      hablarTexto(
+        '¡Ho, ho, ho! Bienvenido a Travesuras de Mickey. Aquí puedes subir tus fotos navideñas.'
+      )
+      return
+    }
+
     setMostrarFotos(false)
+    setMostrarTravesurasMickey(false)
 
     if (tipo === 'juego') {
       const elegido = elegir(
@@ -580,6 +595,27 @@ function App() {
 
         {mostrarFotos && (
           <section className="zona-fotos" aria-label="Fotos de Mateo y su hermanita">
+            <div className="galeria-fotos">
+              {FOTOS_NAVIDAD.map((foto) => (
+                <figure key={foto.id} className="tarjeta-foto">
+                  <img src={foto.src} alt={foto.titulo} loading="lazy" />
+                  <figcaption>
+                    <strong>{foto.titulo}</strong>
+                    <span>{foto.pie}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {mostrarTravesurasMickey && (
+          <section className="zona-fotos" aria-label="Travesuras de Mickey">
+            <div className="titulo-seccion-extra">
+              <h3>Travesuras de Mickey</h3>
+              <p>Sube tus fotos navideñas para verlas aquí.</p>
+            </div>
+
             <div className="barra-subir-foto">
               <label className="boton subir-label">
                 Subir foto navideña
@@ -593,17 +629,23 @@ function App() {
               </label>
             </div>
 
-            <div className="galeria-fotos">
-              {[...fotosSubidas, ...FOTOS_NAVIDAD].map((foto) => (
-                <figure key={foto.id} className="tarjeta-foto">
-                  <img src={foto.src} alt={foto.titulo} loading="lazy" />
-                  <figcaption>
-                    <strong>{foto.titulo}</strong>
-                    <span>{foto.pie}</span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
+            {fotosSubidas.length > 0 ? (
+              <div className="galeria-fotos">
+                {fotosSubidas.map((foto) => (
+                  <figure key={foto.id} className="tarjeta-foto">
+                    <img src={foto.src} alt={foto.titulo} loading="lazy" />
+                    <figcaption>
+                      <strong>{foto.titulo}</strong>
+                      <span>{foto.pie}</span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            ) : (
+              <p className="resultado-juego">
+                Aún no has subido fotos en Travesuras de Mickey. ¡Toca el botón de arriba para agregar una!
+              </p>
+            )}
           </section>
         )}
 

@@ -844,3 +844,21 @@ button:focus-visible {
   gap: 0.2rem;
   font-size: 0.85rem;
 }
+
+.titulo-seccion-extra {
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+.titulo-seccion-extra h3 {
+  margin: 0 0 0.25rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem;
+  color: var(--rojo-oscuro);
+}
+
+.titulo-seccion-extra p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--secundario);
+}
