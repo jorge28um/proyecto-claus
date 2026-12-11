@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import Santa from './Santa'
 import FondoPoloNorte from './FondoPoloNorte'
 import TetrisNavideno from './TetrisNavideno'
@@ -10,6 +10,8 @@ import jime2 from './fotos/Jime2.jpeg'
 import familia from './fotos/Familia.jpeg'
 import MemoriaMickeyNavidad from './MemoriaMickeyNavidad'
 import './App.css'
+
+const CLAVE_FOTOS_MICKEY = 'proyecto_claus_travesuras_mickey_v1'
 
 const INFO_SANTA = {
   nombre: 'Santa Claus',
@@ -403,13 +405,18 @@ function App() {
   const [saludado, setSaludado] = useState(false)
   const [mostrarFotos, setMostrarFotos] = useState(false)
   const [mostrarTravesurasMickey, setMostrarTravesurasMickey] = useState(false)
-  const [fotosSubidas, setFotosSubidas] = useState([])
+  const [fotosSubidas, setFotosSubidas] = useState(() => {
+    try {
+      const guardadas = localStorage.getItem(CLAVE_FOTOS_MICKEY)
+      const parsed = guardadas ? JSON.parse(guardadas) : []
+      return Array.isArray(parsed) ? parsed : []
+    } catch {
+      return []
+    }
+  })
   const [juegoActivo, setJuegoActivo] = useState(null)
   const [numeroSecreto, setNumeroSecreto] = useState(3)
   const [resultadoJuego, setResultadoJuego] = useState('')
-
-  const fotosSubidasRef = useRef([])
-  fotosSubidasRef.current = fotosSubidas
 
   useEffect(() => {
     window.speechSynthesis?.getVoices()
@@ -440,11 +447,6 @@ function App() {
     return () => {
       limpiarEventos()
       window.speechSynthesis?.cancel()
-      fotosSubidasRef.current.forEach((foto) => {
-        if (foto.src?.startsWith('blob:')) {
-          URL.revokeObjectURL(foto.src)
-        }
-      })
     }
   }, [])
 
@@ -466,15 +468,42 @@ function App() {
     const archivos = Array.from(e.target.files || [])
     if (archivos.length === 0) return
 
-    const nuevas = archivos.map((archivo, idx) => ({
-      id: `subida-${Date.now()}-${idx}`,
-      src: URL.createObjectURL(archivo),
-      titulo: archivo.name.replace(/\.[^/.]+$/, '') || `Foto ${idx + 1}`,
-      pie: '¡Ho, ho, ho! Qué bonita travesura navideña agregaste.',
-    }))
+    const promesas = archivos.map(
+      (archivo, idx) =>
+        new Promise((resolve) => {
+          const lector = new FileReader()
+          lector.onload = () => {
+            resolve({
+              id: `subida-${Date.now()}-${idx}`,
+              src: typeof lector.result === 'string' ? lector.result : '',
+              titulo: archivo.name.replace(/\.[^/.]+$/, '') || `Foto ${idx + 1}`,
+              pie: '¡Ho, ho, ho! Qué bonita travesura navideña agregaste.',
+            })
+          }
+          lector.onerror = () => resolve(null)
+          lector.readAsDataURL(archivo)
+        })
+    )
 
-    setFotosSubidas((prev) => [...nuevas, ...prev])
-    hablarTexto('¡Ho, ho, ho! Qué linda foto nueva apareció en Travesuras de Mickey.')
+    Promise.all(promesas).then((resultados) => {
+      const validas = resultados.filter((f) => f && f.src)
+      if (validas.length === 0) return
+
+      setFotosSubidas((prev) => {
+        const actualizadas = [...validas, ...prev]
+        try {
+          localStorage.setItem(CLAVE_FOTOS_MICKEY, JSON.stringify(actualizadas))
+        } catch {
+          hablarTexto(
+            '¡Ho, ho, ho! La foto se mostró aquí, pero pesa mucho para guardarse al recargar.'
+          )
+        }
+        return actualizadas
+      })
+
+      hablarTexto('¡Ho, ho, ho! Qué linda foto nueva apareció en Travesuras de Mickey.')
+    })
+
     e.target.value = ''
   }
 
