@@ -439,35 +439,66 @@ body {
   transition-duration: 0.08s;
 }
 
-.botones {
+.botones-navidad {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin-top: 6px;
 }
 
-.boton {
+.boton-navidad {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 118px;
+  padding: 12px 10px 14px;
   font-family: inherit;
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: #8c682b;
-  background: #fffdf9;
-  border: 1px solid var(--dorado-claro);
-  border-radius: 999px;
-  padding: 11px 16px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--rojo-oscuro);
+  background: transparent;
+  border: none;
   cursor: pointer;
-  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
 }
 
-.boton:hover {
-  background: var(--rojo);
-  color: #fff;
-  border-color: var(--rojo);
-  transform: translateY(-2px);
+.boton-navidad .silueta-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 10px rgba(143, 29, 35, 0.16));
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
 }
 
-.boton:active {
-  transform: translateY(-6px) scale(0.96);
+.boton-navidad .texto-boton {
+  position: relative;
+  z-index: 1;
+  max-width: 118px;
+  margin-top: 10px;
+}
+
+.boton-navidad:hover {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.boton-navidad:hover .silueta-svg {
+  filter: drop-shadow(0 8px 14px rgba(179, 38, 45, 0.28));
+}
+
+.boton-navidad:active {
+  transform: translateY(-10px) scale(0.95);
   transition-duration: 0.08s;
+}
+
+.boton-navidad:active .silueta-svg {
+  filter: drop-shadow(0 3px 6px rgba(179, 38, 45, 0.22));
 }
 /* ZONA DE JUEGOS */
 .zona-juego {
