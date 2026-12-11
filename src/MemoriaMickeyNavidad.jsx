@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 
 const CARTAS_BASE = [
-  { id: 'mickey-gorro', nombre: 'Mickey Gorro' },
-  { id: 'mickey-regalo', nombre: 'Mickey Regalo' },
-  { id: 'mickey-campana', nombre: 'Mickey Campana' },
-  { id: 'mickey-arbol', nombre: 'Mickey Árbol' },
-  { id: 'mickey-bastón', nombre: 'Mickey Bastón' },
-  { id: 'mickey-estrella', nombre: 'Mickey Estrella' },
+  { id: 'minnie-acebo', nombre: 'Navidad Acebo' },
+  { id: 'minnie-regalo', nombre: 'Navidad Regalo' },
+  { id: 'minnie-campana', nombre: 'Navidad Campana' },
+  { id: 'minnie-arbol', nombre: 'Navidad Árbol' },
+  { id: 'minnie-baston', nombre: 'Navidad Bastón' },
+  { id: 'minnie-estrella', nombre: 'Navidad Estrella' },
 ]
 
 function barajarMazo() {
@@ -30,143 +30,146 @@ function DibujoCartaMickey({ tipo }) {
   return (
     <svg
       className="memoria-svg"
-      viewBox="0 0 80 80"
+      viewBox="0 0 90 90"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
-      {/* Destellos navideños sutiles al fondo */}
-      <circle cx="12" cy="14" r="1.5" fill="#d8a349" opacity="0.75" />
-      <circle cx="69" cy="15" r="1.5" fill="#c82d35" opacity="0.75" />
-
-      {/* Orejas redondeadas y suaves */}
-      <circle cx="22" cy="23" r="11.5" fill="#262122" />
-      <circle cx="58" cy="23" r="11.5" fill="#262122" />
-      <circle cx="22" cy="23" r="7.5" fill="#3a3133" opacity="0.45" />
-      <circle cx="58" cy="23" r="7.5" fill="#3a3133" opacity="0.45" />
+      {/* Orejas redondeadas con brillo */}
+      <circle cx="20" cy="28" r="13.5" fill="#18181b" stroke="#27272a" strokeWidth="1.2" />
+      <circle cx="70" cy="28" r="13.5" fill="#18181b" stroke="#27272a" strokeWidth="1.2" />
+      <path d="M14 23C16 19 20 18 24 19" stroke="#52525b" strokeWidth="2" strokeLinecap="round" opacity="0.65" />
+      <path d="M66 23C68 19 72 18 76 19" stroke="#52525b" strokeWidth="2" strokeLinecap="round" opacity="0.65" />
 
       {/* Cabeza */}
-      <circle cx="40" cy="43" r="15.5" fill="#262122" />
+      <circle cx="45" cy="48" r="18.5" fill="#18181b" />
 
-      {/* Carita y hocico tierno */}
-      <ellipse cx="34.5" cy="45.5" rx="6.2" ry="7.2" fill="#ffe9dc" />
-      <ellipse cx="45.5" cy="45.5" rx="6.2" ry="7.2" fill="#ffe9dc" />
-      <ellipse cx="40" cy="47.5" rx="8.8" ry="6.4" fill="#ffe9dc" />
+      {/* Mejillas suaves */}
+      <ellipse cx="30" cy="52" rx="6.5" ry="7.8" fill="#f7d5c3" />
+      <ellipse cx="60" cy="52" rx="6.5" ry="7.8" fill="#f7d5c3" />
+      <ellipse cx="29.5" cy="50.5" rx="3" ry="2" fill="#f29aa0" opacity="0.55" />
+      <ellipse cx="60.5" cy="50.5" rx="3" ry="2" fill="#f29aa0" opacity="0.55" />
 
-      {/* Mejillas navideñas rosadas */}
-      <ellipse cx="29.5" cy="44" rx="2.8" ry="1.8" fill="#f29aa0" opacity="0.7" />
-      <ellipse cx="50.5" cy="44" rx="2.8" ry="1.8" fill="#f29aa0" opacity="0.7" />
-
-      {/* Ojos expresivos con brillo */}
-      <ellipse cx="36.2" cy="38.5" rx="2.2" ry="3.7" fill="#ffffff" />
-      <ellipse cx="43.8" cy="38.5" rx="2.2" ry="3.7" fill="#ffffff" />
-      <circle cx="36.5" cy="39.4" r="1.35" fill="#262122" />
-      <circle cx="43.5" cy="39.4" r="1.35" fill="#262122" />
-      <circle cx="35.8" cy="37.5" r="0.75" fill="#ffffff" />
-      <circle cx="42.8" cy="37.5" r="0.75" fill="#ffffff" />
-
-      {/* Naricita y sonrisa dulce */}
-      <ellipse cx="40" cy="43.8" rx="3" ry="2" fill="#262122" />
+      {/* Hocico y boca sonriente */}
       <path
-        d="M33.5 49.5C36.5 53.5 43.5 53.5 46.5 49.5"
-        stroke="#262122"
-        strokeWidth="1.9"
+        d="M33 50C33 43 57 43 57 50C57 62 52 70 45 70C38 70 33 62 33 50Z"
+        fill="#fff1e8"
+      />
+      <path
+        d="M36.5 56.5C40 60 50 60 53.5 56.5"
+        stroke="#27272a"
+        strokeWidth="2"
         strokeLinecap="round"
       />
       <path
-        d="M33.5 49.5L31.8 48.2M46.5 49.5L48.2 48.2"
-        stroke="#262122"
+        d="M37.5 57.5C39.5 65.5 50.5 65.5 52.5 57.5C49 59.2 41 59.2 37.5 57.5Z"
+        fill="#d95b66"
+        stroke="#27272a"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <ellipse cx="45" cy="64.5" rx="4.5" ry="2.5" fill="#f28b96" />
+
+      {/* Ojos altos con pestañas largas */}
+      <ellipse cx="39.5" cy="43.5" rx="3.4" ry="6.8" fill="#ffffff" stroke="#27272a" strokeWidth="1.5" />
+      <ellipse cx="50.5" cy="43.5" rx="3.4" ry="6.8" fill="#ffffff" stroke="#27272a" strokeWidth="1.5" />
+      <ellipse cx="39.8" cy="45" rx="1.7" ry="3.5" fill="#18181b" />
+      <ellipse cx="50.2" cy="45" rx="1.7" ry="3.5" fill="#18181b" />
+      <circle cx="39.1" cy="42.5" r="1" fill="#ffffff" />
+      <circle cx="49.5" cy="42.5" r="1" fill="#ffffff" />
+
+      {/* Pestañas */}
+      <path
+        d="M37 37L34.5 33.5M39.5 36.5L39 32.5M42 37.2L43.5 33.8"
+        stroke="#18181b"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M48 37.2L46.5 33.8M50.5 36.5L51 32.5M53 37L55.5 33.5"
+        stroke="#18181b"
         strokeWidth="1.6"
         strokeLinecap="round"
       />
 
-      {/* Bufanda navideña al cuello */}
+      {/* Nariz ovalada */}
+      <ellipse cx="45" cy="50.5" rx="4.2" ry="2.8" fill="#18181b" />
+      <ellipse cx="43.8" cy="49.5" rx="1.4" ry="0.8" fill="#71717a" />
+
+      {/* Gorro rojo de Navidad */}
       <path
-        d="M27 56.5C34 60.5 46 60.5 53 56.5L51.5 62.5C45 65.5 35 65.5 28.5 62.5L27 56.5Z"
+        d="M27 33C29 16 49 13 62 24C67 28 70 36 71 43L65 44C63 36 59 31 53 28L28 36L27 33Z"
         fill="#c82d35"
         stroke="#8f1d23"
-        strokeWidth="1.2"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
       />
-      <path d="M34 58.2V63.8M46 58.2V63.8" stroke="#f5d482" strokeWidth="1.4" />
-
-      {/* Gorro de Santa bien centrado */}
+      {/* Borde blanco mullido del gorro */}
       <path
-        d="M26 30C27.5 16.5 44.5 14 55.5 22.5L49.5 31H26Z"
-        fill="#c82d35"
-        stroke="#8f1d23"
-        strokeWidth="1.1"
+        d="M25 32C33 27 49 27 61 34C63 35.2 63.5 38 61.5 39.5C51 34 35 34 26 39C23.8 37.5 23.5 33.5 25 32Z"
+        fill="#ffffff"
+        stroke="#cbd5e1"
+        strokeWidth="1.3"
       />
-      <path d="M36 18.5L41 30.5" stroke="#e0464e" strokeWidth="2.2" strokeLinecap="round" opacity="0.6" />
-      <rect
-        x="24.5"
-        y="28.5"
-        width="27.5"
-        height="5.6"
-        rx="2.8"
-        fill="#fffdf9"
-        stroke="#c9a255"
-        strokeWidth="1.2"
-      />
-      <circle
-        cx="56.5"
-        cy="22.5"
-        r="4.5"
-        fill="#fffdf9"
-        stroke="#c9a255"
-        strokeWidth="1.2"
-      />
+      {/* Pompón del gorro */}
+      <circle cx="68.5" cy="44.5" r="4.8" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.3" />
 
-      {/* Motivo navideño en la esquina inferior derecha */}
-      {tipo === 'mickey-regalo' && (
-        <g transform="translate(53, 52)">
-          <rect
-            x="0"
-            y="0"
-            width="16"
-            height="15"
-            rx="2.5"
-            fill="#c82d35"
-            stroke="#bd954b"
+      {/* Acebo verde con bayas rojas en el gorro */}
+      <g transform="translate(26, 20)">
+        <path
+          d="M8 10C3 9 0 6 2 3C5 3 8 5 9 8C11 5 14 3 17 4C18 7 15 10 10 10Z"
+          fill="#2f7a4b"
+          stroke="#1d5231"
+          strokeWidth="1.2"
+          strokeLinejoin="round"
+        />
+        <circle cx="8.5" cy="9.5" r="2.1" fill="#dc2626" />
+        <circle cx="11.5" cy="9.5" r="2.1" fill="#dc2626" />
+        <circle cx="10" cy="11.8" r="2.1" fill="#dc2626" />
+      </g>
+
+      {/* Emblema distintivo por pareja en la esquina inferior */}
+      {tipo === 'minnie-regalo' && (
+        <g transform="translate(63, 63)">
+          <rect x="0" y="0" width="18" height="17" rx="3" fill="#c82d35" stroke="#8f1d23" strokeWidth="1.5" />
+          <path d="M9 0V17M0 8.5H18" stroke="#fffdf9" strokeWidth="2.2" />
+        </g>
+      )}
+      {tipo === 'minnie-campana' && (
+        <g transform="translate(64, 63)">
+          <path
+            d="M9 2C5 2 2.5 5.5 2.5 10.5L1 14.5H17L15.5 10.5C15.5 5.5 13 2 9 2Z"
+            fill="#eab308"
+            stroke="#854d0e"
             strokeWidth="1.5"
           />
-          <path d="M8 0V15M0 7.5H16" stroke="#fffdf9" strokeWidth="2" />
+          <circle cx="9" cy="17" r="2.3" fill="#b3262d" />
         </g>
       )}
-      {tipo === 'mickey-campana' && (
-        <g transform="translate(54, 52)">
+      {tipo === 'minnie-arbol' && (
+        <g transform="translate(64, 62)">
+          <polygon points="9,1 1.5,11 16.5,11" fill="#2f7a4b" />
+          <polygon points="9,7 0.5,17 17.5,17" fill="#2f7a4b" />
+          <rect x="7" y="17" width="4" height="4" fill="#7c581e" />
+        </g>
+      )}
+      {tipo === 'minnie-baston' && (
+        <g transform="translate(66, 63)">
           <path
-            d="M8 2C4.5 2 2 5 2 9.5L0.5 13H15.5L14 9.5C14 5 11.5 2 8 2Z"
-            fill="#e5b85c"
-            stroke="#8c682b"
-            strokeWidth="1.4"
-          />
-          <circle cx="8" cy="15" r="2.2" fill="#b3262d" />
-        </g>
-      )}
-      {tipo === 'mickey-arbol' && (
-        <g transform="translate(54, 51)">
-          <polygon points="8,1 1,10 15,10" fill="#2f5d46" />
-          <polygon points="8,6 0,15 16,15" fill="#2f5d46" />
-          <rect x="6.2" y="15" width="3.6" height="3.5" fill="#7c581e" />
-        </g>
-      )}
-      {tipo === 'mickey-bastón' && (
-        <g transform="translate(56, 52)">
-          <path
-            d="M4 16V6C4 3.2 6.2 1 9 1C11.8 1 14 3.2 14 6"
+            d="M4 18V6.5C4 3.5 6.5 1 9.5 1C12.5 1 15 3.5 15 6.5"
             stroke="#c82d35"
-            strokeWidth="3.2"
+            strokeWidth="3.5"
             strokeLinecap="round"
           />
-          <path d="M4 12H10M4 7H9" stroke="#fffdf9" strokeWidth="1.5" />
+          <path d="M4 13H10.5M4 7.5H9.5" stroke="#fffdf9" strokeWidth="1.6" />
         </g>
       )}
-      {tipo === 'mickey-estrella' && (
+      {tipo === 'minnie-estrella' && (
         <polygon
-          points="62,52 64.4,57 69.8,57.7 65.8,61.5 66.8,66.9 62,64.3 57.2,66.9 58.2,61.5 54.2,57.7 59.6,57"
-          fill="#f2c45a"
-          stroke="#9e7632"
-          strokeWidth="1.2"
+          points="73,63 75.7,68.6 81.8,69.4 77.4,73.7 78.5,79.8 73,76.9 67.5,79.8 68.6,73.7 64.2,69.4 70.3,68.6"
+          fill="#facc15"
+          stroke="#a16207"
+          strokeWidth="1.3"
         />
       )}
     </svg>
@@ -259,7 +262,7 @@ function MemoriaMickeyNavidad({ onCompletar }) {
       <div
         className="memoria-tablero"
         role="grid"
-        aria-label="Juego de memoria navideño de Mickey"
+        aria-label="Juego de memoria navideño"
       >
         {cartas.map((carta, idx) => {
           const descubierta =
