@@ -9,9 +9,117 @@ import jime1 from './fotos/Jime1.jpeg'
 import jime2 from './fotos/Jime2.jpeg'
 import familia from './fotos/Familia.jpeg'
 import MemoriaMickeyNavidad from './MemoriaMickeyNavidad'
+import mickeyTravesura1 from './travesuras/mickeyTravesura1.jpeg'
+import mickeyTravesura2 from './travesuras/mickeyTravesura2.jpeg'
+import mickeyTravesura3 from './travesuras/mickeyTravesura3.jpeg'
+import mickeyTravesura4 from './travesuras/mickeyTravesura4.jpeg'
+import mickeyTravesura5 from './travesuras/mickeyTravesura5.jpeg'
+import mickeyTravesura6 from './travesuras/mickeyTravesura6.jpeg'
+import mickeyTravesura7 from './travesuras/mickeyTravesura7.jpeg'
+import mickeyTravesura8 from './travesuras/mickeyTravesura8.jpeg'
+import mickeyTravesura9 from './travesuras/mickeyTravesura9.jpeg'
+import mickeyTravesura10 from './travesuras/mickeyTravesura10.jpeg'
+import mickeyTravesura11 from './travesuras/mickeyTravesura11.jpeg'
+import mickeyTravesura12 from './travesuras/mickeyTravesura12.jpeg'
+import mickeyTravesura13 from './travesuras/mickeyTravesura13.jpeg'
+import mickeyTravesura14 from './travesuras/mickeyTravesura14.jpeg'
+import mickeyTravesura15 from './travesuras/mickeyTravesura15.jpeg'
 import './App.css'
 
 const CLAVE_FOTOS_MICKEY = 'proyecto_claus_travesuras_mickey_v1'
+
+const FOTOS_TRAVESURAS_MICKEY = [
+  {
+    id: 'mickey-trav-1',
+    src: mickeyTravesura1,
+    titulo: 'Travesura 1',
+    pie: '¡Ho, ho, ho! Qué ocurrencia de Mickey en Navidad.',
+  },
+  {
+    id: 'mickey-trav-2',
+    src: mickeyTravesura2,
+    titulo: 'Travesura 2',
+    pie: '¡Hasta a Santa le dio risa esta travesura!',
+  },
+  {
+    id: 'mickey-trav-3',
+    src: mickeyTravesura3,
+    titulo: 'Travesura 3',
+    pie: '¡Ho, ho, ho! Mickey anda repartiendo risas navideñas.',
+  },
+  {
+    id: 'mickey-trav-4',
+    src: mickeyTravesura4,
+    titulo: 'Travesura 4',
+    pie: '¡Qué divertido anda Mickey por el Polo Norte!',
+  },
+  {
+    id: 'mickey-trav-5',
+    src: mickeyTravesura5,
+    titulo: 'Travesura 5',
+    pie: '¡Ho, ho, ho! Otra ocurrencia festiva de Mickey.',
+  },
+  {
+    id: 'mickey-trav-6',
+    src: mickeyTravesura6,
+    titulo: 'Travesura 6',
+    pie: '¡Mickey nunca deja de sorprender en Navidad!',
+  },
+  {
+    id: 'mickey-trav-7',
+    src: mickeyTravesura7,
+    titulo: 'Travesura 7',
+    pie: '¡Ho, ho, ho! Qué travesura tan alegre.',
+  },
+  {
+    id: 'mickey-trav-8',
+    src: mickeyTravesura8,
+    titulo: 'Travesura 8',
+    pie: '¡Hasta los duendes se ríen con esta foto!',
+  },
+  {
+    id: 'mickey-trav-9',
+    src: mickeyTravesura9,
+    titulo: 'Travesura 9',
+    pie: '¡Ho, ho, ho! Pura magia y diversión navideña.',
+  },
+  {
+    id: 'mickey-trav-10',
+    src: mickeyTravesura10,
+    titulo: 'Travesura 10',
+    pie: '¡Mickey ya está listo para la fiesta!',
+  },
+  {
+    id: 'mickey-trav-11',
+    src: mickeyTravesura11,
+    titulo: 'Travesura 11',
+    pie: '¡Ho, ho, ho! Qué buena ocurrencia de Mickey.',
+  },
+  {
+    id: 'mickey-trav-12',
+    src: mickeyTravesura12,
+    titulo: 'Travesura 12',
+    pie: '¡La Navidad siempre es más alegre con Mickey!',
+  },
+  {
+    id: 'mickey-trav-13',
+    src: mickeyTravesura13,
+    titulo: 'Travesura 13',
+    pie: '¡Ho, ho, ho! Otra foto traviesa para la colección.',
+  },
+  {
+    id: 'mickey-trav-14',
+    src: mickeyTravesura14,
+    titulo: 'Travesura 14',
+    pie: '¡Qué simpatía tiene Mickey en estas fiestas!',
+  },
+  {
+    id: 'mickey-trav-15',
+    src: mickeyTravesura15,
+    titulo: 'Travesura 15',
+    pie: '¡Ho, ho, ho! Cerrando con broche de oro navideño.',
+  },
+]
 
 const INFO_SANTA = {
   nombre: 'Santa Claus',
@@ -657,19 +765,17 @@ function App() {
               </label>
             </div>
 
-            {fotosSubidas.length > 0 && (
-              <div className="galeria-fotos">
-                {fotosSubidas.map((foto) => (
-                  <figure key={foto.id} className="tarjeta-foto">
-                    <img src={foto.src} alt={foto.titulo} loading="lazy" />
-                    <figcaption>
-                      <strong>{foto.titulo}</strong>
-                      <span>{foto.pie}</span>
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            )}
+            <div className="galeria-fotos">
+              {[...fotosSubidas, ...FOTOS_TRAVESURAS_MICKEY].map((foto) => (
+                <figure key={foto.id} className="tarjeta-foto">
+                  <img src={foto.src} alt={foto.titulo} loading="lazy" />
+                  <figcaption>
+                    <strong>{foto.titulo}</strong>
+                    <span>{foto.pie}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           </section>
         )}
 
