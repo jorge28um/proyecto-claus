@@ -2,6 +2,12 @@ import { useEffect, useState } from 'react'
 import Santa from './Santa'
 import FondoPoloNorte from './FondoPoloNorte'
 import TetrisNavideno from './TetrisNavideno'
+import mateo1 from './fotos/Mateo1.jpeg'
+import mateo2 from './fotos/Mateo2.jpeg'
+import mateo3 from './fotos/Mateo3.jpeg'
+import jime1 from './fotos/Jime1.jpeg'
+import jime2 from './fotos/Jime2.jpeg'
+import familia from './fotos/Familia.jpeg'
 import './App.css'
 
 const INFO_SANTA = {
@@ -9,6 +15,45 @@ const INFO_SANTA = {
   descripcion: 'Directo desde el Polo Norte para saludarte y contarte algunas cosas de la Navidad.',
   lema: '¡Ho, ho, ho! Feliz Navidad.',
 }
+
+const FOTOS_NAVIDAD = [
+  {
+    id: 'mateo-1',
+    src: mateo1,
+    titulo: 'Mateo 1',
+    pie: '¡Ho, ho, ho! Qué alegría ver a Mateo celebrando la Navidad.',
+  },
+  {
+    id: 'mateo-2',
+    src: mateo2,
+    titulo: 'Mateo 2',
+    pie: '¡Listo para la Navidad con esa gran sonrisa!',
+  },
+  {
+    id: 'mateo-3',
+    src: mateo3,
+    titulo: 'Mateo 3',
+    pie: '¡Ho, ho, ho! Casi listo para repartir sonrisas.',
+  },
+  {
+    id: 'jime-1',
+    src: jime1,
+    titulo: 'Jime 1',
+    pie: '¡Qué ternura de hermanita tiene Mateo!',
+  },
+  {
+    id: 'jime-2',
+    src: jime2,
+    titulo: 'Jime 2',
+    pie: '¡Una bebé preciosa llenando de alegría la casa!',
+  },
+  {
+    id: 'familia',
+    src: familia,
+    titulo: 'Familia',
+    pie: '¡Ho, ho, ho! La familia unida es el mejor regalo.',
+  },
+]
 
 const FRASES = {
   saludo: [
@@ -66,6 +111,7 @@ const JUEGOS = [
 
 const BOTONES = [
   { tipo: 'mateo', etiqueta: 'Un mensaje para Mateo' },
+  { tipo: 'fotos', etiqueta: 'Fotos' },
   { tipo: 'mensaje', etiqueta: 'Un mensaje de Santa' },
   { tipo: 'chiste', etiqueta: 'Cuéntame un chiste' },
   { tipo: 'navidad', etiqueta: '¿Qué quieres para Navidad?' },
@@ -162,6 +208,7 @@ function App() {
   const [frase, setFrase] = useState('')
   const [hablando, setHablando] = useState(false)
   const [saludado, setSaludado] = useState(false)
+  const [mostrarFotos, setMostrarFotos] = useState(false)
   const [juegoActivo, setJuegoActivo] = useState(null)
   const [numeroSecreto, setNumeroSecreto] = useState(3)
   const [resultadoJuego, setResultadoJuego] = useState('')
@@ -186,6 +233,18 @@ function App() {
   }
 
   function decir(tipo) {
+    if (tipo === 'fotos') {
+      setJuegoActivo(null)
+      setResultadoJuego('')
+      setMostrarFotos(true)
+      hablarTexto(
+        '¡Ho, ho, ho! Estas son algunas fotos que tengo tuyas, Mateo, y de tu hermanita.'
+      )
+      return
+    }
+
+    setMostrarFotos(false)
+
     if (tipo === 'juego') {
       const elegido = elegir(
         JUEGOS,
@@ -197,4 +256,173 @@ function App() {
       if (elegido.tipo === 'adivina') {
         setNumeroSecreto(Math.floor(Math.random() * 5) + 1)
       }
-      hablarTexto(elegido
+      hablarTexto(elegido.texto)
+      return
+    }
+
+    setJuegoActivo(null)
+    setResultadoJuego('')
+    const opcion = elegir(FRASES[tipo], frase)
+    if (!opcion) return
+    hablarTexto(opcion)
+  }
+
+  function saludar() {
+    setSaludado(true)
+    decir('saludo')
+  }
+
+  function jugarAdivina(num) {
+    const respuesta =
+      num === numeroSecreto
+        ? `¡Ho, ho, ho! ¡Adivinaste! Era el ${numeroSecreto}. ¡Qué gran campeón!`
+        : `¡Casi! Yo estaba pensando en el ${numeroSecreto}. ¡Inténtalo otra vez!`
+    setResultadoJuego(respuesta)
+    hablarTexto(respuesta)
+  }
+
+  function jugarPPT(eleccionJugador) {
+    const opciones = ['Piedra', 'Papel', 'Tijera']
+    const santa = opciones[Math.floor(Math.random() * opciones.length)]
+    let desenlace = ''
+
+    if (eleccionJugador === santa) {
+      desenlace = `¡Empate! Ambos sacamos ${eleccionJugador}. ¡Ho, ho, ho!`
+    } else if (
+      (eleccionJugador === 'Piedra' && santa === 'Tijera') ||
+      (eleccionJugador === 'Papel' && santa === 'Piedra') ||
+      (eleccionJugador === 'Tijera' && santa === 'Papel')
+    ) {
+      desenlace = `¡Ganaste tú! Tú elegiste ${eleccionJugador} y Santa eligió ${santa}. ¡Bien jugado!`
+    } else {
+      desenlace = `¡Ganó Santa! Yo elegí ${santa} y tú ${eleccionJugador}. ¡Ho, ho, ho, qué divertida partida!`
+    }
+
+    setResultadoJuego(desenlace)
+    hablarTexto(desenlace)
+  }
+
+  return (
+    <div className="pagina">
+      <FondoPoloNorte />
+
+      <header className="encabezado">
+        <Santa hablando={hablando} />
+        <div className="linea-dorada" />
+        <h1>{INFO_SANTA.nombre}</h1>
+        <p className="descripcion">{INFO_SANTA.descripcion}</p>
+        <p className="mensaje">{INFO_SANTA.lema}</p>
+      </header>
+
+      <main className="conversacion">
+        <div className="titulo-conversacion">
+          <span>DESDE EL POLO NORTE</span>
+          <h2>Habla con Santa</h2>
+          <p>Toca un botón y Santa te dirá algo especial.</p>
+        </div>
+
+        <div className="burbuja" aria-live="polite">
+          {frase ? (
+            <>
+              <p>{frase}</p>
+              <Copiar texto={frase} />
+            </>
+          ) : (
+            <p className="burbuja-vacia">
+              Presiona el botón para que Santa te salude.
+            </p>
+          )}
+        </div>
+
+        {mostrarFotos && (
+          <section className="zona-fotos" aria-label="Fotos de Mateo y su hermanita">
+            <div className="galeria-fotos">
+              {FOTOS_NAVIDAD.map((foto) => (
+                <figure key={foto.id} className="tarjeta-foto">
+                  <img src={foto.src} alt={foto.titulo} loading="lazy" />
+                  <figcaption>
+                    <strong>{foto.titulo}</strong>
+                    <span>{foto.pie}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {juegoActivo === 'tetris' && (
+          <div className="zona-juego">
+            <TetrisNavideno
+              onTerminar={(pts) =>
+                hablarTexto(`¡Ho, ho, ho! Muy bien jugado, conseguiste ${pts} puntos en el Tetris de Santa.`)
+              }
+            />
+          </div>
+        )}
+
+        {juegoActivo === 'adivina' && (
+          <div className="zona-juego">
+            <div className="botones">
+              {[1, 2, 3, 4, 5].map((n) => (
+                <button
+                  key={n}
+                  type="button"
+                  className="boton"
+                  onClick={() => jugarAdivina(n)}
+                >
+                  {n}
+                </button>
+              ))}
+            </div>
+            {resultadoJuego && <p className="resultado-juego">{resultadoJuego}</p>}
+          </div>
+        )}
+
+        {juegoActivo === 'ppt' && (
+          <div className="zona-juego">
+            <div className="botones">
+              {['Piedra', 'Papel', 'Tijera'].map((jugada) => (
+                <button
+                  key={jugada}
+                  type="button"
+                  className="boton"
+                  onClick={() => jugarPPT(jugada)}
+                >
+                  {jugada}
+                </button>
+              ))}
+            </div>
+            {resultadoJuego && <p className="resultado-juego">{resultadoJuego}</p>}
+          </div>
+        )}
+
+        {!saludado ? (
+          <button type="button" className="boton-principal" onClick={saludar}>
+            Saluda a Santa
+          </button>
+        ) : (
+          <div className="botones">
+            {BOTONES.map((b) => (
+              <button
+                key={b.tipo}
+                type="button"
+                className="boton"
+                onClick={() => decir(b.tipo)}
+              >
+                {b.etiqueta}
+              </button>
+            ))}
+          </div>
+        )}
+      </main>
+
+      <footer>
+        <div className="linea-dorada" />
+        <p>SANTA CLAUS · DESDE EL POLO NORTE</p>
+        <span>Paz · Alegría · Navidad</span>
+      </footer>
+    </div>
+  )
+}
+
+export default App
