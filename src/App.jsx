@@ -8,6 +8,7 @@ import mateo3 from './fotos/Mateo3.jpeg'
 import jime1 from './fotos/Jime1.jpeg'
 import jime2 from './fotos/Jime2.jpeg'
 import familia from './fotos/Familia.jpeg'
+import MemoriaMickeyNavidad from './MemoriaMickeyNavidad'
 import './App.css'
 
 const INFO_SANTA = {
@@ -107,6 +108,11 @@ const JUEGOS = [
     tipo: 'ppt',
     texto: '¡Ho, ho, ho! Juguemos Piedra, Papel o Tijera contra Santa. ¡Elige tu jugada aquí abajo!',
   },
+  {
+  id: 'memoria-mickey',
+  tipo: 'memoria',
+  texto: '¡Ho, ho, ho! ¡Juguemos Memoria navideña con estilo de Mickey! Encuentra todas las parejas festivas.',
+},
 ]
 
 const BOTONES = [
@@ -590,6 +596,15 @@ function App() {
             {resultadoJuego && <p className="resultado-juego">{resultadoJuego}</p>}
           </div>
         )}
+        {juegoActivo === 'memoria' && (
+  <div className="zona-juego">
+    <MemoriaMickeyNavidad
+      onCompletar={(intentos) =>
+        hablarTexto(`¡Ho, ho, ho! ¡Excelente memoria! Encontraste todas las parejas en ${intentos} intentos.`)
+      }
+    />
+  </div>
+)}
 
         {juegoActivo === 'ppt' && (
           <div className="zona-juego">
