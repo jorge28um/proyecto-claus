@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const CARTAS_BASE = [
   { id: 'mickey-gorro', nombre: 'Mickey Gorro' },
@@ -35,38 +35,67 @@ function DibujoCartaMickey({ tipo }) {
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
-      {/* Orejas icónicas */}
       <circle cx="24" cy="24" r="11" fill="#231f20" />
       <circle cx="56" cy="24" r="11" fill="#231f20" />
-      {/* Cabeza */}
       <circle cx="40" cy="43" r="16" fill="#231f20" />
-      {/* Mejillas/hocico claro */}
       <ellipse cx="34" cy="46" rx="6.5" ry="7.5" fill="#fce4d6" />
       <ellipse cx="46" cy="46" rx="6.5" ry="7.5" fill="#fce4d6" />
       <ellipse cx="40" cy="48" rx="9" ry="6.5" fill="#fce4d6" />
-      {/* Ojos y nariz */}
       <ellipse cx="36" cy="39" rx="2.1" ry="3.4" fill="#ffffff" />
       <ellipse cx="44" cy="39" rx="2.1" ry="3.4" fill="#ffffff" />
       <circle cx="36.4" cy="40" r="1.2" fill="#231f20" />
       <circle cx="43.6" cy="40" r="1.2" fill="#231f20" />
       <ellipse cx="40" cy="44.5" rx="3.2" ry="2.2" fill="#231f20" />
-      <path d="M34 50.5C37 54 43 54 46 50.5" stroke="#231f20" strokeWidth="1.8" strokeLinecap="round" />
+      <path
+        d="M34 50.5C37 54 43 54 46 50.5"
+        stroke="#231f20"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
 
-      {/* Gorro navideño */}
       <path d="M27 31C29 18 44 15 54 23L49 32H27Z" fill="#c82d35" />
-      <rect x="25" y="29" width="26" height="5.5" rx="2.7" fill="#fffdf9" stroke="#bd954b" strokeWidth="1.2" />
-      <circle cx="55" cy="23" r="4.2" fill="#fffdf9" stroke="#bd954b" strokeWidth="1.2" />
+      <rect
+        x="25"
+        y="29"
+        width="26"
+        height="5.5"
+        rx="2.7"
+        fill="#fffdf9"
+        stroke="#bd954b"
+        strokeWidth="1.2"
+      />
+      <circle
+        cx="55"
+        cy="23"
+        r="4.2"
+        fill="#fffdf9"
+        stroke="#bd954b"
+        strokeWidth="1.2"
+      />
 
-      {/* Motivo navideño según la carta */}
       {tipo === 'mickey-regalo' && (
         <g transform="translate(52, 52)">
-          <rect x="0" y="0" width="16" height="15" rx="2.5" fill="#c82d35" stroke="#bd954b" strokeWidth="1.5" />
+          <rect
+            x="0"
+            y="0"
+            width="16"
+            height="15"
+            rx="2.5"
+            fill="#c82d35"
+            stroke="#bd954b"
+            strokeWidth="1.5"
+          />
           <path d="M8 0V15M0 7.5H16" stroke="#fffdf9" strokeWidth="2" />
         </g>
       )}
       {tipo === 'mickey-campana' && (
         <g transform="translate(54, 52)">
-          <path d="M8 2C4.5 2 2 5 2 9.5L0.5 13H15.5L14 9.5C14 5 11.5 2 8 2Z" fill="#e5b85c" stroke="#8c682b" strokeWidth="1.4" />
+          <path
+            d="M8 2C4.5 2 2 5 2 9.5L0.5 13H15.5L14 9.5C14 5 11.5 2 8 2Z"
+            fill="#e5b85c"
+            stroke="#8c682b"
+            strokeWidth="1.4"
+          />
           <circle cx="8" cy="15" r="2.2" fill="#b3262d" />
         </g>
       )}
@@ -79,7 +108,12 @@ function DibujoCartaMickey({ tipo }) {
       )}
       {tipo === 'mickey-bastón' && (
         <g transform="translate(56, 52)">
-          <path d="M4 16V6C4 3.2 6.2 1 9 1C11.8 1 14 3.2 14 6" stroke="#c82d35" strokeWidth="3.2" strokeLinecap="round" />
+          <path
+            d="M4 16V6C4 3.2 6.2 1 9 1C11.8 1 14 3.2 14 6"
+            stroke="#c82d35"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+          />
           <path d="M4 12H10M4 7H9" stroke="#fffdf9" strokeWidth="1.5" />
         </g>
       )}
@@ -103,44 +137,59 @@ function MemoriaMickeyNavidad({ onCompletar }) {
   const [bloqueado, setBloqueado] = useState(false)
   const [ganado, setGanado] = useState(false)
 
+  const alCompletarRef = useRef(onCompletar)
+  const timerRef = useRef(null)
+
   useEffect(() => {
-    if (seleccionadas.length !== 2) return
+    alCompletarRef.current = onCompletar
+  }, [onCompletar])
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current)
+    }
+  }, [])
+
+  function manejarClicCarta(indice) {
+    if (bloqueado || ganado) return
+    if (seleccionadas.includes(indice)) return
+
+    const cartaActual = cartas[indice]
+    if (!cartaActual || encontradas.includes(cartaActual.tipo)) return
+
+    if (seleccionadas.length === 0) {
+      setSeleccionadas([indice])
+      return
+    }
+
+    const primerIdx = seleccionadas[0]
+    const primeraCarta = cartas[primerIdx]
+    const totalIntentos = movimientos + 1
+
+    setSeleccionadas([primerIdx, indice])
+    setMovimientos(totalIntentos)
     setBloqueado(true)
-    setMovimientos((m) => m + 1)
 
-    const [primeraIdx, segundaIdx] = seleccionadas
-    const primera = cartas[primeraIdx]
-    const segunda = cartas[segundaIdx]
-
-    if (primera && segunda && primera.tipo === segunda.tipo) {
-      const nuevasEncontradas = [...encontradas, primera.tipo]
+    if (primeraCarta && primeraCarta.tipo === cartaActual.tipo) {
+      const nuevasEncontradas = [...encontradas, cartaActual.tipo]
       setEncontradas(nuevasEncontradas)
       setSeleccionadas([])
       setBloqueado(false)
 
       if (nuevasEncontradas.length === CARTAS_BASE.length) {
         setGanado(true)
-        onCompletar?.(movimientos + 1)
+        alCompletarRef.current?.(totalIntentos)
       }
     } else {
-      const timer = setTimeout(() => {
+      timerRef.current = setTimeout(() => {
         setSeleccionadas([])
         setBloqueado(false)
       }, 750)
-      return () => clearTimeout(timer)
     }
-  }, [seleccionadas, cartas, encontradas, movimientos, onCompletar])
-
-  function manejarClicCarta(indice) {
-    if (bloqueado || ganado) return
-    if (seleccionadas.includes(indice)) return
-    if (encontradas.includes(cartas[indice]?.tipo)) return
-    if (seleccionadas.length >= 2) return
-
-    setSeleccionadas((prev) => [...prev, indice])
   }
 
   function reiniciarJuego() {
+    if (timerRef.current) clearTimeout(timerRef.current)
     setCartas(barajarMazo())
     setSeleccionadas([])
     setEncontradas([])
@@ -163,7 +212,11 @@ function MemoriaMickeyNavidad({ onCompletar }) {
         </button>
       </div>
 
-      <div className="memoria-tablero" role="grid" aria-label="Juego de memoria navideño de Mickey">
+      <div
+        className="memoria-tablero"
+        role="grid"
+        aria-label="Juego de memoria navideño de Mickey"
+      >
         {cartas.map((carta, idx) => {
           const descubierta =
             seleccionadas.includes(idx) || encontradas.includes(carta.tipo)
@@ -173,7 +226,10 @@ function MemoriaMickeyNavidad({ onCompletar }) {
             <button
               key={carta.uid}
               type="button"
-              className={`memoria-carta ${descubierta ? 'abierta' : ''} ${emparejada ? 'emparejada' : ''}`}
+              disabled={bloqueado && !seleccionadas.includes(idx)}
+              className={`memoria-carta ${descubierta ? 'abierta' : ''} ${
+                emparejada ? 'emparejada' : ''
+              }`}
               onClick={() => manejarClicCarta(idx)}
               aria-label={descubierta ? carta.nombre : 'Carta navideña oculta'}
             >
@@ -191,7 +247,10 @@ function MemoriaMickeyNavidad({ onCompletar }) {
 
       {ganado && (
         <div className="memoria-fin">
-          <p>¡Ho, ho, ho! ¡Completaste el juego de memoria navideño en {movimientos} intentos!</p>
+          <p>
+            ¡Ho, ho, ho! ¡Completaste el juego de memoria navideño en {movimientos}{' '}
+            intentos!
+          </p>
           <button type="button" className="boton" onClick={reiniciarJuego}>
             Jugar de nuevo
           </button>
